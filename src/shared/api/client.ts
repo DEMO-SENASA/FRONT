@@ -1,0 +1,70 @@
+import type { ApiErrorBody } from "./types"
+
+const API_BASE = "/api"
+
+export class ApiError extends Error {
+  readonly status: number
+  readonly code: string
+  readonly details: unknown
+
+  constructor(status: number, code: string, message: string, details?: unknown) {
+    super(message)
+    this.name = "ApiError"
+    this.status = status
+    this.code = code
+    this.details = details
+  }
+}
+
+type ApiOptions = Omit<RequestInit, "body"> & { body?: unknown }
+
+function isErrorBody(value: unknown): value is ApiErrorBody {
+  if (typeof value !== "object" || value === null || !("error" in value)) return false
+  const err = (value as { error: unknown }).error
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    typeof (err as { code?: unknown }).code === "string" &&
+    typeof (err as { message?: unknown }).message === "string"
+  )
+}
+
+/** Llama a la API (base `/api`) con cookies y JSON. Lanza `ApiError` si la respuesta no es ok. */
+export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promise<T> {
+  const { body, headers, ...rest } = options
+  const finalHeaders = new Headers(headers)
+  finalHeaders.set("Accept", "application/json")
+  if (body !== undefined) finalHeaders.set("Content-Type", "application/json")
+
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...rest,
+      headers: finalHeaders,
+      credentials: "include",
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch {
+    throw new ApiError(0, "NETWORK_ERROR", "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.")
+  }
+
+  let data: unknown = undefined
+  const text = await response.text()
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      data = undefined
+    }
+  }
+
+  if (!response.ok) {
+    if (isErrorBody(data)) {
+      const { code, message, details } = data.error
+      throw new ApiError(response.status, code, message, details)
+    }
+    throw new ApiError(response.status, "UNKNOWN", "Ocurrió un error inesperado. Inténtalo nuevamente.")
+  }
+
+  return data as T
+}
