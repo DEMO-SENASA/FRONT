@@ -1,13 +1,9 @@
 import { screen } from "@testing-library/react"
 import { afterEach, beforeEach, vi } from "vitest"
+import { mockApi } from "@/test/mock-api"
 import { renderApp } from "@/test/render-app"
 
-beforeEach(() => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn().mockResolvedValue(new Response(JSON.stringify({ status: "ok", database: "ok" }), { status: 200 })),
-  )
-})
+beforeEach(() => mockApi({}))
 afterEach(() => vi.unstubAllGlobals())
 
 describe("rutas", () => {

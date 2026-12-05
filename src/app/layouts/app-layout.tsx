@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router"
 import { navLinkClass } from "@/app/layouts/nav-classes"
+import { SessionLinks } from "@/features/auth/components/session-links"
 import { InstitutionalHeader } from "@/app/layouts/institutional-header"
 
 export function AppLayout() {
@@ -11,6 +12,7 @@ export function AppLayout() {
           <nav aria-label="Mi cuenta" className="mx-auto flex max-w-6xl flex-wrap gap-1 px-2 py-1 md:px-6">
             <NavLink to="/app" end className={navLinkClass}>Mis solicitudes</NavLink>
             <NavLink to="/app/nueva" className={navLinkClass}>Nueva solicitud</NavLink>
+            <SessionLinks myRequests={false} />
           </nav>
         </div>
       </header>

@@ -25,6 +25,9 @@ export function HomePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg">
+            <Link to="/solicitar">Solicitar un espacio</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
             <Link to="/consultar">Consultar solicitud</Link>
           </Button>
           <Button asChild size="lg" variant="outline">

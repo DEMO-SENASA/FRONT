@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router"
 import { navLinkClass } from "@/app/layouts/nav-classes"
+import { SessionLinks } from "@/features/auth/components/session-links"
 import { InstitutionalHeader } from "@/app/layouts/institutional-header"
 
 const items = [
@@ -24,6 +25,7 @@ export function AdminLayout() {
                 {i.label}
               </NavLink>
             ))}
+            <SessionLinks admin={false} />
           </nav>
         </aside>
         <main className="min-w-0 flex-1 px-4 py-8 md:px-8">

@@ -18,6 +18,7 @@ Aplicación web para reservar auditorio, cocina, comedor, hospedaje (16 habitaci
 | `npm run lint` | Lint con oxlint |
 | `npm run typecheck` | `tsc -b` (revisa `src/` y la configuración de Vite) |
 | `npm test` | Pruebas con Vitest (jsdom) |
+| `npm run gen:api` | Regenera `src/shared/api/schema.d.ts` desde el OpenAPI del BACK |
 
 ## Proxy a la API
 
@@ -37,7 +38,7 @@ src/
   test/       setup de Vitest y helpers
 ```
 
-Rutas: público (`/`, `/consultar`, `/ingresar`), internos (`/app`, `/app/nueva`) y gestión (`/gestion/...`). La autenticación llega en la Fase 2; por ahora `/app` y `/gestion` son accesibles.
+Rutas: público (`/`, `/consultar`, `/ingresar`), internos (`/app`, `/app/nueva`) y gestión (`/gestion/...`). Autenticación: `/ingresar`, `/registro`, `/activar`, `/recuperar` y `/restablecer`; `/app` exige sesión y `/gestion` exige rol REVISOR, APROBADOR o ADMIN (`/gestion/usuarios`, solo ADMIN). Código en `src/features/auth/`.
 
 ## Convenciones
 
@@ -47,4 +48,4 @@ Rutas: público (`/`, `/consultar`, `/ingresar`), internos (`/app`, `/app/nueva`
 - Componentes de UI con shadcn/ui en `src/shared/components/ui`; agrega nuevos con `npx shadcn@latest add <componente>`.
 - Formularios con react-hook-form + zod; datos remotos con TanStack Query.
 - Nombres de código en inglés; textos de UI en español.
-- Los tipos de la API se generarán desde OpenAPI; por ahora están a mano en `src/shared/api/types.ts`.
+- Los tipos de la API se generan desde OpenAPI en `src/shared/api/schema.d.ts` (no editar a mano); `src/shared/api/types.ts` exporta alias legibles. Tras cambiar la API, con el BACK levantado, ejecuta `npm run gen:api` (usa `OPENAPI_SOURCE=<ruta o URL>` para otra fuente). El script usa `npx` con TypeScript 5 porque `openapi-typescript` aún no es compatible con TypeScript 7.

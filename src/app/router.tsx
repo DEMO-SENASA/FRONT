@@ -4,10 +4,18 @@ import { AppLayout } from "@/app/layouts/app-layout"
 import { AdminLayout } from "@/app/layouts/admin-layout"
 import { HomePage } from "@/pages/home-page"
 import { LookupPage } from "@/pages/lookup-page"
+import { UsersPage } from "@/pages/users-page"
+import { RequestPage } from "@/pages/request-page"
 import { LoginPage } from "@/pages/login-page"
 import { MyRequestsPage } from "@/pages/my-requests-page"
 import { NewRequestPage } from "@/pages/new-request-page"
 import { AdminPlaceholderPage } from "@/pages/admin-placeholder-page"
+import { RegisterPage } from "@/pages/register-page"
+import { ActivatePage } from "@/pages/activate-page"
+import { ForgotPasswordPage } from "@/pages/forgot-password-page"
+import { ResetPasswordPage } from "@/pages/reset-password-page"
+import { RequireAuth } from "@/features/auth/components/require-auth"
+import { RequireRoles } from "@/features/auth/components/require-roles"
 import { NotFoundPage } from "@/pages/not-found-page"
 
 export const routes: RouteObject[] = [
@@ -15,29 +23,45 @@ export const routes: RouteObject[] = [
     element: <PublicLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: "solicitar", element: <RequestPage /> },
       { path: "consultar", element: <LookupPage /> },
       { path: "ingresar", element: <LoginPage /> },
+      { path: "registro", element: <RegisterPage /> },
+      { path: "activar", element: <ActivatePage /> },
+      { path: "recuperar", element: <ForgotPasswordPage /> },
+      { path: "restablecer", element: <ResetPasswordPage /> },
     ],
   },
   {
-    // TODO(Fase 2): guarda de autenticación para usuarios internos.
-    path: "app",
-    element: <AppLayout />,
+    element: <RequireAuth />,
     children: [
-      { index: true, element: <MyRequestsPage /> },
-      { path: "nueva", element: <NewRequestPage /> },
-    ],
-  },
-  {
-    // TODO(Fase 2): guarda de autenticación y de rol (REVISOR, APROBADOR, ADMIN).
-    path: "gestion",
-    element: <AdminLayout />,
-    children: [
-      { index: true, element: <AdminPlaceholderPage title="Bandeja" /> },
-      { path: "calendario", element: <AdminPlaceholderPage title="Calendario" /> },
-      { path: "espacios", element: <AdminPlaceholderPage title="Espacios" /> },
-      { path: "usuarios", element: <AdminPlaceholderPage title="Usuarios" /> },
-      { path: "parametros", element: <AdminPlaceholderPage title="Parámetros" /> },
+      {
+        path: "app",
+        element: <AppLayout />,
+        children: [
+          { index: true, element: <MyRequestsPage /> },
+          { path: "nueva", element: <NewRequestPage /> },
+        ],
+      },
+      {
+        element: <RequireRoles roles={["REVISOR", "APROBADOR", "ADMIN"]} />,
+        children: [
+          {
+            path: "gestion",
+            element: <AdminLayout />,
+            children: [
+              { index: true, element: <AdminPlaceholderPage title="Bandeja" /> },
+              { path: "calendario", element: <AdminPlaceholderPage title="Calendario" /> },
+              { path: "espacios", element: <AdminPlaceholderPage title="Espacios" /> },
+              {
+                element: <RequireRoles roles={["ADMIN"]} />,
+                children: [{ path: "usuarios", element: <UsersPage /> }],
+              },
+              { path: "parametros", element: <AdminPlaceholderPage title="Parámetros" /> },
+            ],
+          },
+        ],
+      },
     ],
   },
   { path: "*", element: <NotFoundPage /> },
