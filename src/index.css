@@ -1,35 +1,41 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/lexend";
+@import "@fontsource-variable/montserrat";
 @import "@fontsource-variable/source-sans-3";
 
 /*
- * Tokens del tema (identidad institucional SENASA: verde).
+ * Tokens del tema (identidad institucional SENASA: azul).
  * Todos los pares texto/fondo cumplen contraste AA (>= 4.5:1).
  * Los componentes solo usan estas variables (bg-primary, text-muted-foreground, etc.).
  */
 :root {
   --radius: 0.625rem;
 
-  --background: #f7faf8;
-  --foreground: #14231a;
+  --background: #f4f8fc;
+  --foreground: #0d1b2e;
   --card: #ffffff;
-  --card-foreground: #14231a;
+  --card-foreground: #0d1b2e;
   --popover: #ffffff;
-  --popover-foreground: #14231a;
+  --popover-foreground: #0d1b2e;
 
-  --primary: #166534;
+  --primary: #183763;
   --primary-foreground: #ffffff;
-  --secondary: #e3f1e8;
-  --secondary-foreground: #14532d;
-  --accent: #eaf4ee;
-  --accent-foreground: #14532d;
-  --muted: #eef2ef;
-  --muted-foreground: #4a5a50;
+  --secondary: #dce9f5;
+  --secondary-foreground: #183763;
+  --accent: #e6eff8;
+  --accent-foreground: #183763;
+  --muted: #e9eff6;
+  --muted-foreground: #475a73;
 
-  --border: #d3ddd6;
-  --input: #b9c7be;
-  --ring: #15803d;
+  --border: #d0dbe8;
+  --input: #a9b9cd;
+  --ring: #295AA5;
+
+  --brand: #295AA5;
+  --brand-sky: #9FB8CD;
+  --brand-sky-strong: #6799C5;
+  --gov-red: #D60C2C;
+  --gov-gray: #515154;
 
   --success: #15803d;
   --success-foreground: #ffffff;
@@ -51,7 +57,7 @@
 
 @theme inline {
   --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Lexend Variable", "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Montserrat Variable", "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -70,6 +76,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-sky-strong: var(--brand-sky-strong);
+  --color-gov-red: var(--gov-red);
+  --color-gov-gray: var(--gov-gray);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);

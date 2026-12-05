@@ -22,3 +22,11 @@ describe("rutas", () => {
     expect(screen.getByRole("heading", { name: "Página no encontrada" })).toBeInTheDocument()
   })
 })
+
+describe("encabezado institucional", () => {
+  it("muestra el nombre institucional y el logo en /", () => {
+    renderApp("/")
+    expect(screen.getByText("Servicio Nacional de Sanidad Agraria")).toBeInTheDocument()
+    expect(screen.getByRole("img", { name: "SENASA - Servicio Nacional de Sanidad Agraria, Perú" })).toBeInTheDocument()
+  })
+})
