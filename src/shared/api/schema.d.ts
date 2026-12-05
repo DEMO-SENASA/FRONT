@@ -293,6 +293,539 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/spaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Spaces */
+        get: operations["list_spaces_api_spaces_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/activity-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Activity Types */
+        get: operations["list_activity_types_api_activity_types_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Availability */
+        get: operations["availability_api_availability_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Settings */
+        get: operations["list_settings_api_admin_settings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/settings/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update Setting */
+        put: operations["update_setting_api_admin_settings__key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/spaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Spaces */
+        get: operations["list_spaces_api_admin_spaces_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/spaces/{space_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Space */
+        patch: operations["update_space_api_admin_spaces__space_id__patch"];
+        trace?: never;
+    };
+    "/api/staff/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Blocks */
+        get: operations["list_blocks_api_staff_blocks_get"];
+        put?: never;
+        /** Create Block */
+        post: operations["create_block_api_staff_blocks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/blocks/{block_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Block */
+        delete: operations["delete_block_api_staff_blocks__block_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Block */
+        patch: operations["update_block_api_staff_blocks__block_id__patch"];
+        trace?: never;
+    };
+    "/api/admin/org-units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Org Units */
+        get: operations["list_org_units_api_admin_org_units_get"];
+        put?: never;
+        /** Create Org Unit */
+        post: operations["create_org_unit_api_admin_org_units_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/org-units/{unit_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Org Unit */
+        patch: operations["update_org_unit_api_admin_org_units__unit_id__patch"];
+        trace?: never;
+    };
+    "/api/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Request */
+        post: operations["create_request_api_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/requests/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Requests */
+        get: operations["my_requests_api_requests_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Request */
+        get: operations["get_request_api_requests__request_id__get"];
+        /** Resubmit Request */
+        put: operations["resubmit_request_api_requests__request_id__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/requests/{request_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Request */
+        post: operations["cancel_request_api_requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Guest List */
+        get: operations["guest_list_api_guest_requests_get"];
+        put?: never;
+        /** Guest Create */
+        post: operations["guest_create_api_guest_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/requests/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Guest Get */
+        get: operations["guest_get_api_guest_requests__code__get"];
+        /** Guest Resubmit */
+        put: operations["guest_resubmit_api_guest_requests__code__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/guest/requests/{code}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Guest Cancel */
+        post: operations["guest_cancel_api_guest_requests__code__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tracking/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tracking Get */
+        get: operations["tracking_get_api_tracking__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tracking/{code}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tracking Cancel */
+        post: operations["tracking_cancel_api_tracking__code__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Requests */
+        get: operations["list_requests_api_staff_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/counters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counters */
+        get: operations["counters_api_staff_requests_counters_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Request */
+        get: operations["get_request_api_staff_requests__request_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/start-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Review */
+        post: operations["start_review_api_staff_requests__request_id__start_review_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/observe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Observe */
+        post: operations["observe_api_staff_requests__request_id__observe_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/forward": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Forward */
+        post: operations["forward_api_staff_requests__request_id__forward_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve */
+        post: operations["approve_api_staff_requests__request_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject */
+        post: operations["reject_api_staff_requests__request_id__reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel */
+        post: operations["cancel_api_staff_requests__request_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/requests/{request_id}/reschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reschedule */
+        post: operations["reschedule_api_staff_requests__request_id__reschedule_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/staff/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Calendar */
+        get: operations["calendar_api_staff_calendar_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -304,6 +837,424 @@ export interface components {
             /** Password */
             password?: string | null;
         };
+        /** ActivityTypeOut */
+        ActivityTypeOut: {
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            /** Label */
+            label: string;
+            /** Priority */
+            priority: number;
+        };
+        /** ActivityTypeRefOut */
+        ActivityTypeRefOut: {
+            /** Code */
+            code: string;
+            /** Label */
+            label: string;
+            /** Priority */
+            priority: number;
+        };
+        /** ApproveIn */
+        ApproveIn: {
+            /** Note */
+            note?: string | null;
+            /** Room Ids */
+            room_ids?: string[] | null;
+        };
+        /** AssignmentOut */
+        AssignmentOut: {
+            space: components["schemas"]["SpaceRefOut"];
+            /** Units */
+            units: number;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+        };
+        /** AuditoriumRequestIn */
+        AuditoriumRequestIn: {
+            /** Activity Name */
+            activity_name: string;
+            /** Purpose */
+            purpose: string;
+            /** Activity Type */
+            activity_type: string;
+            /** Notes */
+            notes?: string | null;
+            /** Org Unit Id */
+            org_unit_id?: string | null;
+            requester?: components["schemas"]["ExternalRequesterIn"] | null;
+            /** Privacy Consent */
+            privacy_consent?: true | null;
+            /** Space Id */
+            space_id?: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            service: "AUDITORIO";
+            /** Attendees */
+            attendees: number;
+            /** Responsible Name */
+            responsible_name: string;
+            /** External Participation */
+            external_participation: boolean;
+        };
+        /** AvailabilityOut */
+        AvailabilityOut: {
+            service: components["schemas"]["Service"];
+            booking_mode: components["schemas"]["BookingMode"];
+            capacity_mode: components["schemas"]["CapacityMode"];
+            /** Space Id */
+            space_id: string | null;
+            /**
+             * Intervals
+             * @default []
+             */
+            intervals: components["schemas"]["BusyIntervalOut"][];
+            /**
+             * Segments
+             * @default []
+             */
+            segments: components["schemas"]["PoolSegmentOut"][];
+            /**
+             * Nights
+             * @default []
+             */
+            nights: components["schemas"]["NightOut"][];
+        };
+        /** BlockIn */
+        BlockIn: {
+            /** Space Id */
+            space_id?: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Reason */
+            reason: string;
+        };
+        /** BlockOut */
+        BlockOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Space Id */
+            space_id: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Reason */
+            reason: string;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * BlockResultOut
+         * @description Respuesta de crear/editar: incluye las solicitudes aprobadas que el bloqueo afecta.
+         */
+        BlockResultOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Space Id */
+            space_id: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Reason */
+            reason: string;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Affected Requests */
+            affected_requests: string[];
+        };
+        /** BlockUpdateIn */
+        BlockUpdateIn: {
+            /** Space Id */
+            space_id?: string | null;
+            /** Start At */
+            start_at?: string | null;
+            /** End At */
+            end_at?: string | null;
+            /** Reason */
+            reason?: string | null;
+        };
+        /**
+         * BookingMode
+         * @enum {string}
+         */
+        BookingMode: "HOURS" | "NIGHTS";
+        /** BusyIntervalOut */
+        BusyIntervalOut: {
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "RESERVED" | "BLOCKED";
+        };
+        /** CalendarAssignmentOut */
+        CalendarAssignmentOut: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            space: components["schemas"]["SpaceRefOut"];
+            /** Units */
+            units: number;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Requester Name */
+            requester_name: string | null;
+            /** Activity Name */
+            activity_name: string;
+            status: components["schemas"]["RequestStatus"];
+        };
+        /** CalendarBlockOut */
+        CalendarBlockOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+        };
+        /** CalendarOut */
+        CalendarOut: {
+            /** Assignments */
+            assignments: components["schemas"]["CalendarAssignmentOut"][];
+            /** Blocks */
+            blocks: components["schemas"]["CalendarBlockOut"][];
+            /** Pending */
+            pending: components["schemas"]["CalendarPendingOut"][];
+        };
+        /** CalendarPendingOut */
+        CalendarPendingOut: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /** Units */
+            units: number;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Requester Name */
+            requester_name: string | null;
+            /** Activity Name */
+            activity_name: string;
+            status: components["schemas"]["RequestStatus"];
+        };
+        /** CancelIn */
+        CancelIn: {
+            /** Reason */
+            reason: string;
+        };
+        /**
+         * CapacityMode
+         * @enum {string}
+         */
+        CapacityMode: "EXCLUSIVE" | "POOL";
+        /** ConflictAssignmentOut */
+        ConflictAssignmentOut: {
+            /**
+             * Request Id
+             * Format: uuid
+             */
+            request_id: string;
+            /** Request Code */
+            request_code: string;
+            /** Space Code */
+            space_code: string;
+            /** Units */
+            units: number;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+        };
+        /** ConflictBlockOut */
+        ConflictBlockOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Space Code */
+            space_code: string | null;
+            /** Reason */
+            reason: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+        };
+        /** ConflictRequestOut */
+        ConflictRequestOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            status: components["schemas"]["RequestStatus"];
+            /** Priority */
+            priority: number | null;
+            /** Activity Type Label */
+            activity_type_label: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Requested Units */
+            requested_units: number;
+        };
+        /** ConflictsOut */
+        ConflictsOut: {
+            /** Requests */
+            requests: components["schemas"]["ConflictRequestOut"][];
+            /** Assignments */
+            assignments: components["schemas"]["ConflictAssignmentOut"][];
+            /** Blocks */
+            blocks: components["schemas"]["ConflictBlockOut"][];
+            /** Free Room Ids */
+            free_room_ids?: string[] | null;
+            /** Free Units */
+            free_units?: number | null;
+        };
+        /** CountersOut */
+        CountersOut: {
+            /** By Status */
+            by_status: {
+                [key: string]: number;
+            };
+            /** Overdue */
+            overdue: number;
+            /** Mine To Act */
+            mine_to_act: number;
+        };
+        /**
+         * DocType
+         * @enum {string}
+         */
+        DocType: "DNI" | "CE" | "RUC" | "PASAPORTE";
         /** EmailCodeIn */
         EmailCodeIn: {
             /**
@@ -312,6 +1263,39 @@ export interface components {
              */
             email: string;
         };
+        /** EventOut */
+        EventOut: {
+            /** Action */
+            action: string;
+            /** From Status */
+            from_status: string | null;
+            /** To Status */
+            to_status: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Actor Label */
+            actor_label: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * ExternalRequesterIn
+         * @description Datos del solicitante externo (invitado).
+         */
+        ExternalRequesterIn: {
+            /** Full Name */
+            full_name: string;
+            /** Phone */
+            phone: string;
+            doc_type: components["schemas"]["DocType"];
+            /** Doc Number */
+            doc_number: string;
+            /** Organization Name */
+            organization_name: string;
+        };
         /** ForgotPasswordIn */
         ForgotPasswordIn: {
             /**
@@ -319,6 +1303,30 @@ export interface components {
              * Format: email
              */
             email: string;
+        };
+        /**
+         * GuestIn
+         * @description Huésped declarado en una solicitud de hospedaje.
+         */
+        GuestIn: {
+            /** Full Name */
+            full_name: string;
+            doc_type: components["schemas"]["DocType"];
+            /** Doc Number */
+            doc_number: string;
+            /** Organization */
+            organization?: string | null;
+        };
+        /** GuestOut */
+        GuestOut: {
+            /** Full Name */
+            full_name: string | null;
+            /** Doc Type */
+            doc_type: string | null;
+            /** Doc Number Masked */
+            doc_number_masked: string | null;
+            /** Organization */
+            organization: string | null;
         };
         /** GuestSessionOut */
         GuestSessionOut: {
@@ -334,6 +1342,80 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** KitchenDiningRequestIn */
+        KitchenDiningRequestIn: {
+            /** Activity Name */
+            activity_name: string;
+            /** Purpose */
+            purpose: string;
+            /** Activity Type */
+            activity_type: string;
+            /** Notes */
+            notes?: string | null;
+            /** Org Unit Id */
+            org_unit_id?: string | null;
+            requester?: components["schemas"]["ExternalRequesterIn"] | null;
+            /** Privacy Consent */
+            privacy_consent?: true | null;
+            /** Space Id */
+            space_id?: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            service: "COCINA" | "COMEDOR";
+            /** Attendees */
+            attendees: number;
+            /** Responsible Name */
+            responsible_name: string;
+        };
+        /** LodgingRequestIn */
+        LodgingRequestIn: {
+            /** Activity Name */
+            activity_name: string;
+            /** Purpose */
+            purpose: string;
+            /** Activity Type */
+            activity_type: string;
+            /** Notes */
+            notes?: string | null;
+            /** Org Unit Id */
+            org_unit_id?: string | null;
+            requester?: components["schemas"]["ExternalRequesterIn"] | null;
+            /** Privacy Consent */
+            privacy_consent?: true | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            service: "HOSPEDAJE";
+            /**
+             * Check In Date
+             * Format: date
+             */
+            check_in_date: string;
+            /**
+             * Check Out Date
+             * Format: date
+             */
+            check_out_date: string;
+            /** Responsible Name */
+            responsible_name: string;
+            /** Guests */
+            guests: components["schemas"]["GuestIn"][];
+            /** Rooms */
+            rooms: number;
         };
         /** LoginIn */
         LoginIn: {
@@ -369,6 +1451,46 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** NightOut */
+        NightOut: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Free Rooms */
+            free_rooms: number;
+            /** Total Rooms */
+            total_rooms: number;
+            /** Free Room Ids */
+            free_room_ids?: string[] | null;
+        };
+        /** NoteIn */
+        NoteIn: {
+            /** Note */
+            note?: string | null;
+        };
+        /** OrgUnitAdminOut */
+        OrgUnitAdminOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Active */
+            active: boolean;
+        };
+        /** OrgUnitCreateIn */
+        OrgUnitCreateIn: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
         /** OrgUnitOut */
         OrgUnitOut: {
             /**
@@ -380,6 +1502,84 @@ export interface components {
             code: string;
             /** Name */
             name: string;
+        };
+        /** OrgUnitRefOut */
+        OrgUnitRefOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /** OrgUnitUpdateIn */
+        OrgUnitUpdateIn: {
+            /** Code */
+            code?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Active */
+            active?: boolean | null;
+        };
+        /** ParkingRequestIn */
+        ParkingRequestIn: {
+            /** Activity Name */
+            activity_name: string;
+            /** Purpose */
+            purpose: string;
+            /** Activity Type */
+            activity_type: string;
+            /** Notes */
+            notes?: string | null;
+            /** Org Unit Id */
+            org_unit_id?: string | null;
+            requester?: components["schemas"]["ExternalRequesterIn"] | null;
+            /** Privacy Consent */
+            privacy_consent?: true | null;
+            /** Space Id */
+            space_id?: string | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            service: "ESTACIONAMIENTO";
+            /** Spaces Count */
+            spaces_count: number;
+        };
+        /** PoolSegmentOut */
+        PoolSegmentOut: {
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Used */
+            used: number;
+            /** Capacity */
+            capacity: number;
+        };
+        /** ReasonIn */
+        ReasonIn: {
+            /** Reason */
+            reason?: string | null;
         };
         /** RegisterIn */
         RegisterIn: {
@@ -402,12 +1602,529 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** RequestDetailOut */
+        RequestDetailOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            status: components["schemas"]["RequestStatus"];
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Check In Date */
+            check_in_date: string | null;
+            /** Check Out Date */
+            check_out_date: string | null;
+            /** Requested Units */
+            requested_units: number;
+            /** Activity Name */
+            activity_name: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Response Due At */
+            response_due_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Purpose */
+            purpose: string;
+            activity_type: components["schemas"]["ActivityTypeRefOut"] | null;
+            /** Attendees */
+            attendees: number | null;
+            /** External Participation */
+            external_participation: boolean;
+            /** Notes */
+            notes: string | null;
+            /** Responsible Name */
+            responsible_name: string | null;
+            org_unit: components["schemas"]["OrgUnitRefOut"] | null;
+            /** Organization Name */
+            organization_name: string | null;
+            requester: components["schemas"]["RequesterOut"];
+            /** Guests */
+            guests: components["schemas"]["GuestOut"][];
+            /** Assignments */
+            assignments: components["schemas"]["AssignmentOut"][];
+            /** Events */
+            events: components["schemas"]["EventOut"][];
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Cancel Reason */
+            cancel_reason: string | null;
+            /** Anonymized */
+            anonymized: boolean;
+            /** Can Cancel */
+            can_cancel: boolean;
+            /** Can Resubmit */
+            can_resubmit: boolean;
+        };
+        /** RequestPageOut */
+        RequestPageOut: {
+            /** Items */
+            items: components["schemas"]["RequestSummaryOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /**
+         * RequestStatus
+         * @enum {string}
+         */
+        RequestStatus: "PENDIENTE" | "EN_REVISION" | "OBSERVADA" | "DERIVADA" | "APROBADA" | "RECHAZADA" | "CANCELADA";
+        /** RequestSummaryOut */
+        RequestSummaryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            status: components["schemas"]["RequestStatus"];
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Check In Date */
+            check_in_date: string | null;
+            /** Check Out Date */
+            check_out_date: string | null;
+            /** Requested Units */
+            requested_units: number;
+            /** Activity Name */
+            activity_name: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Response Due At */
+            response_due_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** RequesterOut */
+        RequesterOut: {
+            type: components["schemas"]["RequesterType"];
+            /** Name */
+            name: string | null;
+            /** Email */
+            email: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Doc Type */
+            doc_type: string | null;
+            /** Doc Number Masked */
+            doc_number_masked: string | null;
+        };
+        /**
+         * RequesterType
+         * @enum {string}
+         */
+        RequesterType: "INTERNO" | "EXTERNO";
+        /** RescheduleIn */
+        RescheduleIn: {
+            /** Start At */
+            start_at?: string | null;
+            /** End At */
+            end_at?: string | null;
+            /** Check In Date */
+            check_in_date?: string | null;
+            /** Check Out Date */
+            check_out_date?: string | null;
+            /** Room Ids */
+            room_ids?: string[] | null;
+            /** Reason */
+            reason?: string | null;
+        };
         /** ResetPasswordIn */
         ResetPasswordIn: {
             /** Token */
             token: string;
             /** Password */
             password: string;
+        };
+        /**
+         * Service
+         * @enum {string}
+         */
+        Service: "AUDITORIO" | "COCINA" | "COMEDOR" | "HOSPEDAJE" | "ESTACIONAMIENTO";
+        /** SettingOut */
+        SettingOut: {
+            /** Key */
+            key: string;
+            /** Value */
+            value: unknown;
+            /** Description */
+            description: string;
+            /** Updated By */
+            updated_by: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SettingUpdateIn */
+        SettingUpdateIn: {
+            /** Value */
+            value: unknown;
+        };
+        /** SpaceAdminOut */
+        SpaceAdminOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            service: components["schemas"]["Service"];
+            booking_mode: components["schemas"]["BookingMode"];
+            capacity_mode: components["schemas"]["CapacityMode"];
+            /** Capacity */
+            capacity: number | null;
+            /** Location */
+            location: string | null;
+            /** Description */
+            description: string | null;
+            /** Photo Url */
+            photo_url: string | null;
+            /** Allow External */
+            allow_external: boolean;
+            /** Active */
+            active: boolean;
+            /** Open Time */
+            open_time: string | null;
+            /** Close Time */
+            close_time: string | null;
+            /** Min Advance Minutes */
+            min_advance_minutes: number | null;
+            /** Response Sla Minutes */
+            response_sla_minutes: number | null;
+            /** Cancel Min Minutes */
+            cancel_min_minutes: number | null;
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * SpaceOut
+         * @description Espacio del catálogo público; open_time/close_time/min_advance_minutes son los efectivos.
+         */
+        SpaceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            service: components["schemas"]["Service"];
+            booking_mode: components["schemas"]["BookingMode"];
+            capacity_mode: components["schemas"]["CapacityMode"];
+            /** Capacity */
+            capacity: number | null;
+            /** Location */
+            location: string | null;
+            /** Description */
+            description: string | null;
+            /** Photo Url */
+            photo_url: string | null;
+            /** Allow External */
+            allow_external: boolean;
+            /** Open Time */
+            open_time: string;
+            /** Close Time */
+            close_time: string;
+            /** Min Advance Minutes */
+            min_advance_minutes: number;
+        };
+        /** SpaceRefOut */
+        SpaceRefOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /**
+         * SpaceUpdateIn
+         * @description Campos opcionales; en los overrides (horas y minutos) `null` borra el override.
+         */
+        SpaceUpdateIn: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Location */
+            location?: string | null;
+            /** Photo Url */
+            photo_url?: string | null;
+            /** Capacity */
+            capacity?: number | null;
+            /** Allow External */
+            allow_external?: boolean | null;
+            /** Active */
+            active?: boolean | null;
+            /** Open Time */
+            open_time?: string | null;
+            /** Close Time */
+            close_time?: string | null;
+            /** Min Advance Minutes */
+            min_advance_minutes?: number | null;
+            /** Response Sla Minutes */
+            response_sla_minutes?: number | null;
+            /** Cancel Min Minutes */
+            cancel_min_minutes?: number | null;
+            /** Sort Order */
+            sort_order?: number | null;
+        };
+        /** StaffEventOut */
+        StaffEventOut: {
+            /** Action */
+            action: string;
+            /** From Status */
+            from_status: string | null;
+            /** To Status */
+            to_status: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Actor Label */
+            actor_label: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Actor Name */
+            actor_name: string | null;
+            /** Meta */
+            meta: {
+                [key: string]: unknown;
+            };
+        };
+        /** StaffGuestOut */
+        StaffGuestOut: {
+            /** Full Name */
+            full_name: string | null;
+            /** Doc Type */
+            doc_type: string | null;
+            /** Doc Number Masked */
+            doc_number_masked: string | null;
+            /** Organization */
+            organization: string | null;
+            /** Doc Number */
+            doc_number: string | null;
+        };
+        /** StaffRequestDetailOut */
+        StaffRequestDetailOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            status: components["schemas"]["RequestStatus"];
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Check In Date */
+            check_in_date: string | null;
+            /** Check Out Date */
+            check_out_date: string | null;
+            /** Requested Units */
+            requested_units: number;
+            /** Activity Name */
+            activity_name: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Response Due At */
+            response_due_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Purpose */
+            purpose: string;
+            activity_type: components["schemas"]["ActivityTypeRefOut"] | null;
+            /** Attendees */
+            attendees: number | null;
+            /** External Participation */
+            external_participation: boolean;
+            /** Notes */
+            notes: string | null;
+            /** Responsible Name */
+            responsible_name: string | null;
+            org_unit: components["schemas"]["OrgUnitRefOut"] | null;
+            /** Organization Name */
+            organization_name: string | null;
+            requester: components["schemas"]["StaffRequesterOut"];
+            /** Guests */
+            guests: components["schemas"]["StaffGuestOut"][];
+            /** Assignments */
+            assignments: components["schemas"]["AssignmentOut"][];
+            /** Events */
+            events: components["schemas"]["StaffEventOut"][];
+            /** Decision Reason */
+            decision_reason: string | null;
+            /** Cancel Reason */
+            cancel_reason: string | null;
+            /** Anonymized */
+            anonymized: boolean;
+            /** Can Cancel */
+            can_cancel: boolean;
+            /** Can Resubmit */
+            can_resubmit: boolean;
+            /** Allowed Actions */
+            allowed_actions: string[];
+            conflicts: components["schemas"]["ConflictsOut"];
+        };
+        /** StaffRequestItemOut */
+        StaffRequestItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            service: components["schemas"]["Service"];
+            status: components["schemas"]["RequestStatus"];
+            space: components["schemas"]["SpaceRefOut"] | null;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Check In Date */
+            check_in_date: string | null;
+            /** Check Out Date */
+            check_out_date: string | null;
+            /** Requested Units */
+            requested_units: number;
+            /** Activity Name */
+            activity_name: string;
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            /** Response Due At */
+            response_due_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            requester_type: components["schemas"]["RequesterType"];
+            /** Requester Name */
+            requester_name: string | null;
+            /** Organization */
+            organization: string | null;
+            /** Priority */
+            priority: number | null;
+            /** Is Overdue */
+            is_overdue: boolean;
+            /** Minutes To Due */
+            minutes_to_due: number | null;
+        };
+        /** StaffRequestPageOut */
+        StaffRequestPageOut: {
+            /** Items */
+            items: components["schemas"]["StaffRequestItemOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** StaffRequesterOut */
+        StaffRequesterOut: {
+            type: components["schemas"]["RequesterType"];
+            /** Name */
+            name: string | null;
+            /** Email */
+            email: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Doc Type */
+            doc_type: string | null;
+            /** Doc Number Masked */
+            doc_number_masked: string | null;
+            /** Doc Number */
+            doc_number: string | null;
+        };
+        /** TrackingCancelIn */
+        TrackingCancelIn: {
+            /** Reason */
+            reason: string;
+            /** T */
+            t: string;
         };
         /** UserAdminOut */
         UserAdminOut: {
@@ -994,6 +2711,1302 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_spaces_api_spaces_get: {
+        parameters: {
+            query?: {
+                service?: components["schemas"]["Service"] | null;
+                for?: ("external" | "internal") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_activity_types_api_activity_types_get: {
+        parameters: {
+            query?: {
+                service?: components["schemas"]["Service"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActivityTypeOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    availability_api_availability_get: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                space_id?: string | null;
+                service?: components["schemas"]["Service"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_settings_api_admin_settings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_setting_api_admin_settings__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettingUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_spaces_api_admin_spaces_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceAdminOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_space_api_admin_spaces__space_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                space_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceAdminOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_blocks_api_staff_blocks_get: {
+        parameters: {
+            query?: {
+                from?: string | null;
+                to?: string | null;
+                space_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_block_api_staff_blocks_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlockIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_block_api_staff_blocks__block_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                block_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_block_api_staff_blocks__block_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                block_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlockUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlockResultOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_org_units_api_admin_org_units_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgUnitAdminOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_org_unit_api_admin_org_units_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrgUnitCreateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgUnitAdminOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_org_unit_api_admin_org_units__unit_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                unit_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrgUnitUpdateIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrgUnitAdminOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_request_api_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditoriumRequestIn"] | components["schemas"]["KitchenDiningRequestIn"] | components["schemas"]["ParkingRequestIn"] | components["schemas"]["LodgingRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_requests_api_requests_mine_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["RequestStatus"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestPageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_request_api_requests__request_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resubmit_request_api_requests__request_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditoriumRequestIn"] | components["schemas"]["KitchenDiningRequestIn"] | components["schemas"]["ParkingRequestIn"] | components["schemas"]["LodgingRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_request_api_requests__request_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_list_api_guest_requests_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["RequestStatus"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                guest_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestPageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_create_api_guest_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                guest_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditoriumRequestIn"] | components["schemas"]["KitchenDiningRequestIn"] | components["schemas"]["ParkingRequestIn"] | components["schemas"]["LodgingRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_get_api_guest_requests__code__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: {
+                guest_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_resubmit_api_guest_requests__code__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: {
+                guest_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditoriumRequestIn"] | components["schemas"]["KitchenDiningRequestIn"] | components["schemas"]["ParkingRequestIn"] | components["schemas"]["LodgingRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    guest_cancel_api_guest_requests__code__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: {
+                guest_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    tracking_get_api_tracking__code__get: {
+        parameters: {
+            query: {
+                t: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    tracking_cancel_api_tracking__code__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrackingCancelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_requests_api_staff_requests_get: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["RequestStatus"][] | null;
+                service?: components["schemas"]["Service"] | null;
+                space_id?: string | null;
+                from?: string | null;
+                to?: string | null;
+                q?: string | null;
+                overdue?: boolean | null;
+                requester_type?: components["schemas"]["RequesterType"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestPageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    counters_api_staff_requests_counters_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountersOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_request_api_staff_requests__request_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_review_api_staff_requests__request_id__start_review_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    observe_api_staff_requests__request_id__observe_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    forward_api_staff_requests__request_id__forward_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_api_staff_requests__request_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ApproveIn"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reject_api_staff_requests__request_id__reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_api_staff_requests__request_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reschedule_api_staff_requests__request_id__reschedule_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RescheduleIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRequestDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    calendar_api_staff_calendar_get: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                space_id?: string | null;
+                service?: components["schemas"]["Service"] | null;
+                include_pending?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarOut"];
+                };
             };
             /** @description Validation Error */
             422: {

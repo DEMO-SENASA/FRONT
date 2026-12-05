@@ -6,7 +6,7 @@ import { FormAlert, TextField } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import { ApiError } from "@/shared/api/client"
 import { Button } from "@/shared/components/ui/button"
-import { useGuestLogout, useGuestSession, useRequestCode, useVerifyCode } from "../hooks"
+import { useGuestSession, useRequestCode, useVerifyCode } from "../hooks"
 import { codeSchema, guestEmailSchema, type CodeForm, type GuestEmailForm } from "../schemas"
 
 const RESEND_SECONDS = 60
@@ -122,32 +122,12 @@ function CodeStep({ email, onChangeEmail }: { email: string; onChangeEmail: () =
   )
 }
 
-/** Verificación de correo para solicitantes externos (invitados). */
+/** Verificación de correo para solicitantes externos. Con la sesión verificada, la página muestra el asistente. */
 export function GuestFlow() {
-  const { data: session, isPending } = useGuestSession()
-  const logout = useGuestLogout()
+  const { isPending } = useGuestSession()
   const [pendingEmail, setPendingEmail] = useState<string | null>(null)
 
   if (isPending) return <p role="status" className="text-sm text-muted-foreground">Cargando…</p>
-
-  if (session) {
-    return (
-      <div className="space-y-4">
-        <p role="status" className="font-medium">
-          Correo verificado: <span className="break-all">{session.email}</span>
-        </p>
-        <p className="text-sm text-muted-foreground">Aquí continuarás con el formulario de solicitud.</p>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={logout.isPending}
-          onClick={() => logout.mutate(undefined, { onSuccess: () => setPendingEmail(null) })}
-        >
-          Usar otro correo
-        </Button>
-      </div>
-    )
-  }
 
   return pendingEmail ? (
     <CodeStep email={pendingEmail} onChangeEmail={() => setPendingEmail(null)} />
@@ -155,4 +135,3 @@ export function GuestFlow() {
     <EmailStep onSent={setPendingEmail} />
   )
 }
-

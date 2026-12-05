@@ -36,3 +36,24 @@ export interface ApiErrorBody {
     details?: unknown
   }
 }
+
+// Catálogo y solicitudes (Fase 3).
+export type Service = Schemas["Service"]
+export type DocType = Schemas["DocType"]
+export type RequestStatus = Schemas["RequestStatus"]
+export type SpaceOut = Schemas["SpaceOut"]
+export type ActivityTypeOut = Schemas["ActivityTypeOut"]
+export type AvailabilityOut = Schemas["AvailabilityOut"]
+export type BusyIntervalOut = Schemas["BusyIntervalOut"]
+export type PoolSegmentOut = Schemas["PoolSegmentOut"]
+export type NightOut = Schemas["NightOut"]
+export type GuestIn = Schemas["GuestIn"]
+export type ExternalRequesterIn = Schemas["ExternalRequesterIn"]
+export type AuditoriumRequestIn = Schemas["AuditoriumRequestIn"]
+export type KitchenDiningRequestIn = Schemas["KitchenDiningRequestIn"]
+export type LodgingRequestIn = Schemas["LodgingRequestIn"]
+export type ParkingRequestIn = Schemas["ParkingRequestIn"]
+export type RequestIn = AuditoriumRequestIn | KitchenDiningRequestIn | LodgingRequestIn | ParkingRequestIn
+export type RequestDetailOut = Schemas["RequestDetailOut"]
+export type RequestSummaryOut = Schemas["RequestSummaryOut"]
+export type RequestPageOut = Schemas["RequestPageOut"]

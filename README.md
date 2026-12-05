@@ -20,6 +20,14 @@ Aplicación web para reservar auditorio, cocina, comedor, hospedaje (16 habitaci
 | `npm test` | Pruebas con Vitest (jsdom) |
 | `npm run gen:api` | Regenera `src/shared/api/schema.d.ts` desde el OpenAPI del BACK |
 
+## Verificación visual
+
+`scripts/visual-smoke.mjs` recorre el flujo de invitado e interno con Playwright y guarda capturas. Requiere el BACK con `ENVIRONMENT=local` y `npm run dev` (puerto 5174). Variables: `BACK_LOG` (log del BACK, para leer el código de verificación), `OUT_DIR` (carpeta de capturas), `BASE_URL`, `GUEST_EMAIL`, `STAFF_EMAIL` y `STAFF_PASSWORD`. Si faltan las dos últimas, se omite la parte interna.
+
+```
+BACK_LOG=../back.log OUT_DIR=/tmp/capturas STAFF_EMAIL=<correo> STAFF_PASSWORD=<clave> node scripts/visual-smoke.mjs
+```
+
 ## Proxy a la API
 
 En desarrollo, Vite redirige `/api` a `http://localhost:8000` (ver `vite.config.ts`). El cliente usa siempre la ruta relativa `/api` y envía cookies (`credentials: "include"`). No hay variables `VITE_*`.

@@ -1,18 +1,17 @@
+import { Building2 } from "lucide-react"
 import { Link } from "react-router"
-import { Building2, BedDouble, CarFront, ChefHat, Presentation, Utensils } from "lucide-react"
-import type { ComponentType } from "react"
+import { useSpaces } from "@/features/catalog/hooks"
+import { groupByService, SERVICE_INFO, SERVICES, serviceCapacity, type ServiceGroup } from "@/features/catalog/services"
 import { Button } from "@/shared/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
-const spaces: { name: string; description: string; icon: ComponentType<{ className?: string }> }[] = [
-  { name: "Auditorio", description: "Eventos, capacitaciones y reuniones con aforo amplio.", icon: Presentation },
-  { name: "Cocina", description: "Cocina equipada para actividades institucionales.", icon: ChefHat },
-  { name: "Comedor", description: "Ambiente para almuerzos y encuentros.", icon: Utensils },
-  { name: "Hospedaje", description: "16 habitaciones para alojamiento temporal.", icon: BedDouble },
-  { name: "Estacionamiento", description: "Espacios de estacionamiento para visitantes.", icon: CarFront },
-]
+// Respaldo si la API no responde: solo nombre y descripción.
+const FALLBACK: ServiceGroup[] = SERVICES.map((service) => ({ service, spaces: [], external: false }))
 
 export function HomePage() {
+  const { data } = useSpaces()
+  const groups = data && data.length > 0 ? groupByService(data) : FALLBACK
+
   return (
     <>
       <section className="rounded-xl bg-secondary px-6 py-10 sm:px-10 sm:py-14">
@@ -30,26 +29,41 @@ export function HomePage() {
           <Button asChild size="lg" variant="outline">
             <Link to="/consultar">Consultar solicitud</Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link to="/ingresar">Ingresar como personal SENASA</Link>
-          </Button>
         </div>
       </section>
 
       <section aria-labelledby="espacios" className="mt-10">
         <h2 id="espacios" className="mb-4 text-xl font-semibold">Espacios disponibles</h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {spaces.map(({ name, description, icon: Icon }) => (
-            <li key={name}>
-              <Card className="h-full">
-                <CardHeader>
-                  <Icon aria-hidden="true" className="mb-2 size-6 text-primary" />
-                  <CardTitle className="text-lg">{name}</CardTitle>
-                  <CardDescription>{description}</CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
-          ))}
+          {groups.map((group) => {
+            const { label, description, icon: Icon } = SERVICE_INFO[group.service]
+            const capacity = serviceCapacity(group)
+            return (
+              <li key={group.service}>
+                <Link
+                  to={`/solicitar?servicio=${group.service}`}
+                  className="block h-full rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                >
+                  <Card className="h-full transition-colors hover:bg-accent">
+                    <CardHeader>
+                      <Icon aria-hidden="true" className="mb-2 size-6 text-primary" />
+                      <CardTitle className="text-lg">{label}</CardTitle>
+                      <CardDescription>
+                        {group.service === "HOSPEDAJE" && group.spaces.length > 0 ? `${group.spaces.length} habitaciones para alojamiento temporal.` : description}
+                      </CardDescription>
+                      {(capacity !== null || group.external) && (
+                        <p className="text-sm text-muted-foreground">
+                          {capacity !== null && (group.service === "ESTACIONAMIENTO" ? `${capacity} plazas` : `Capacidad: ${capacity} personas`)}
+                          {capacity !== null && group.external && " · "}
+                          {group.external && <span className="font-medium text-success">Disponible para externos</span>}
+                        </p>
+                      )}
+                    </CardHeader>
+                  </Card>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </section>
     </>
