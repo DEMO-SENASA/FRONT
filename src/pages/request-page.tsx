@@ -1,7 +1,10 @@
 import { Building, UserRound } from "lucide-react"
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
 import { useMe } from "@/features/auth/hooks"
+import { isService } from "@/features/catalog/services"
 import { GuestFlow } from "@/features/guest/components/guest-flow"
+import { useGuestLogout, useGuestSession } from "@/features/guest/hooks"
+import { RequestWizard } from "@/features/requests/components/request-wizard"
 import { PageHeader } from "@/pages/page-header"
 import { Button } from "@/shared/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
@@ -10,6 +13,32 @@ const NEW_REQUEST = "/app/nueva"
 
 export function RequestPage() {
   const { data: me } = useMe()
+  const { data: session } = useGuestSession()
+  const logout = useGuestLogout()
+  const [params] = useSearchParams()
+  const preset = params.get("servicio")
+  const internalPath = isService(preset) ? `${NEW_REQUEST}?servicio=${preset}` : NEW_REQUEST
+
+  // Con el correo verificado, el asistente ocupa la página (no el recuadro angosto del flujo de verificación).
+  if (session) {
+    return (
+      <>
+        <PageHeader title="Solicitar un espacio" />
+        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <p role="status" className="font-medium">
+            Correo verificado: <span className="break-all">{session.email}</span>
+          </p>
+          <Button type="button" variant="outline" size="sm" disabled={logout.isPending} onClick={() => logout.mutate()}>
+            Usar otro correo
+          </Button>
+        </div>
+        <div className="max-w-3xl">
+          <RequestWizard mode="guest" />
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <PageHeader title="Solicitar un espacio" description="Elige cómo vas a presentar tu solicitud." />
@@ -24,7 +53,7 @@ export function RequestPage() {
           </CardHeader>
           <CardContent>
             <Button asChild>
-              <Link to={me ? NEW_REQUEST : `/ingresar?next=${encodeURIComponent(NEW_REQUEST)}`}>
+              <Link to={me ? internalPath : `/ingresar?next=${encodeURIComponent(internalPath)}`}>
                 {me ? "Nueva solicitud" : "Ingresar y continuar"}
               </Link>
             </Button>

@@ -16,6 +16,8 @@ import { ForgotPasswordPage } from "@/pages/forgot-password-page"
 import { ResetPasswordPage } from "@/pages/reset-password-page"
 import { RequireAuth } from "@/features/auth/components/require-auth"
 import { RequireRoles } from "@/features/auth/components/require-roles"
+import { GuestCorrectionPage, GuestRequestPage, TrackingPage } from "@/pages/guest-request-pages"
+import { InternalCorrectionPage, InternalRequestPage } from "@/pages/internal-request-pages"
 import { NotFoundPage } from "@/pages/not-found-page"
 
 export const routes: RouteObject[] = [
@@ -25,6 +27,9 @@ export const routes: RouteObject[] = [
       { index: true, element: <HomePage /> },
       { path: "solicitar", element: <RequestPage /> },
       { path: "consultar", element: <LookupPage /> },
+      { path: "consultar/:code", element: <GuestRequestPage /> },
+      { path: "consultar/:code/corregir", element: <GuestCorrectionPage /> },
+      { path: "seguimiento/:code", element: <TrackingPage /> },
       { path: "ingresar", element: <LoginPage /> },
       { path: "registro", element: <RegisterPage /> },
       { path: "activar", element: <ActivatePage /> },
@@ -41,6 +46,8 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <MyRequestsPage /> },
           { path: "nueva", element: <NewRequestPage /> },
+          { path: "solicitudes/:id", element: <InternalRequestPage /> },
+          { path: "solicitudes/:id/corregir", element: <InternalCorrectionPage /> },
         ],
       },
       {

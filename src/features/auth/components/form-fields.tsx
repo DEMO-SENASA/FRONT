@@ -46,6 +46,30 @@ export function TextField({ label, error, hint, optional, id, ...props }: FieldP
   )
 }
 
+export function TextAreaField({ label, error, hint, optional, id, className, ...props }: FieldProps & ComponentProps<"textarea">) {
+  const autoId = useId()
+  const fieldId = id ?? autoId
+  return (
+    <FieldShell id={fieldId} label={label} error={error} hint={hint} optional={optional}>
+      {(describedBy) => (
+        <textarea
+          id={fieldId}
+          rows={3}
+          aria-invalid={!!error}
+          aria-describedby={describedBy}
+          className={cn(
+            "w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none md:text-sm",
+            "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:opacity-50",
+            className,
+          )}
+          {...props}
+        />
+      )}
+    </FieldShell>
+  )
+}
+
 export function SelectField({
   label,
   error,

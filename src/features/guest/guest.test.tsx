@@ -34,7 +34,7 @@ describe("solicitar como invitado", () => {
     await user.type(code, "123456")
     await user.click(screen.getByRole("button", { name: "Verificar" }))
     expect(await screen.findByText(/Correo verificado:/)).toHaveTextContent("ext@correo.com")
-    expect(screen.getByText("Aquí continuarás con el formulario de solicitud.")).toBeInTheDocument()
+    expect(await screen.findByRole("heading", { name: "Elige el servicio" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Usar otro correo" })).toBeInTheDocument()
   })
 
