@@ -32,6 +32,13 @@ BACK_LOG=../back.log OUT_DIR=/tmp/capturas STAFF_EMAIL=<correo> STAFF_PASSWORD=<
 
 En desarrollo, Vite redirige `/api` a `http://localhost:8000` (ver `vite.config.ts`). El cliente usa siempre la ruta relativa `/api` y envía cookies (`credentials: "include"`). No hay variables `VITE_*`.
 
+## Despliegue en Vercel
+
+- Build command: `npm run build`; output directory: `dist`; framework: Vite. No hay variables de entorno de build.
+- `vercel.json` define el rewrite `/api/:path*` hacia el BACK (mismo origen, así las cookies httpOnly son de primera parte), el fallback SPA, la caché inmutable de `/assets/` y las cabeceras de seguridad (CSP estricta, HSTS, etc.).
+- **Antes de desplegar**, reemplaza `https://RESERVAS-API.onrender.com` en `vercel.json` por la URL real del servicio en Render.
+- La CSP permite `img-src https:` porque las fotos de espacios se indican por URL; las fuentes son locales (`@fontsource`). Si agregas otros orígenes (analítica, etc.), amplía la CSP.
+
 ## Estructura
 
 ```

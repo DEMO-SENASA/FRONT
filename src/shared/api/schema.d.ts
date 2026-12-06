@@ -826,6 +826,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/internal/run-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run Jobs
+         * @description Ejecuta las tareas una vez; pensado para un cron externo (el servicio puede dormirse).
+         */
+        post: operations["run_jobs_api_internal_run_jobs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/vehicles/template": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Template */
+        get: operations["template_api_vehicles_template_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/vehicles/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Import Vehicles */
+        post: operations["import_vehicles_api_vehicles_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Audit */
+        get: operations["list_audit_api_admin_audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -879,6 +950,45 @@ export interface components {
              */
             end_at: string;
         };
+        /** AuditOut */
+        AuditOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Actor Label */
+            actor_label: string;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "SETTING_UPDATED" | "SPACE_UPDATED" | "BLOCK_CREATED" | "BLOCK_UPDATED" | "BLOCK_DELETED" | "ORG_UNIT_CREATED" | "ORG_UNIT_UPDATED" | "USER_CREATED" | "USER_UPDATED" | "USER_ROLES_CHANGED" | "USER_DEACTIVATED" | "USER_ACTIVATED";
+            /** Entity */
+            entity: string;
+            /** Entity Id */
+            entity_id: string | null;
+            /** Changes */
+            changes: {
+                [key: string]: unknown;
+            };
+        };
+        /** AuditPageOut */
+        AuditPageOut: {
+            /** Items */
+            items: components["schemas"]["AuditOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Size */
+            size: number;
+        };
         /** AuditoriumRequestIn */
         AuditoriumRequestIn: {
             /** Activity Name */
@@ -894,8 +1004,6 @@ export interface components {
             requester?: components["schemas"]["ExternalRequesterIn"] | null;
             /** Privacy Consent */
             privacy_consent?: true | null;
-            /** Space Id */
-            space_id?: string | null;
             /**
              * Start At
              * Format: date-time
@@ -906,6 +1014,8 @@ export interface components {
              * Format: date-time
              */
             end_at: string;
+            /** Space Id */
+            space_id?: string | null;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -917,6 +1027,7 @@ export interface components {
             responsible_name: string;
             /** External Participation */
             external_participation: boolean;
+            parking?: components["schemas"]["ParkingAddonIn"] | null;
         };
         /** AvailabilityOut */
         AvailabilityOut: {
@@ -1032,6 +1143,14 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
+        /** Body_import_vehicles_api_vehicles_import_post */
+        Body_import_vehicles_api_vehicles_import_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
         /**
          * BookingMode
          * @enum {string}
@@ -1127,6 +1246,8 @@ export interface components {
             space: components["schemas"]["SpaceRefOut"] | null;
             /** Units */
             units: number;
+            /** Items */
+            items: components["schemas"]["RequestItemOut"][];
             /**
              * Start At
              * Format: date-time
@@ -1343,6 +1464,19 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** ItemSpaceOut */
+        ItemSpaceOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            service: components["schemas"]["Service"];
+        };
         /** KitchenDiningRequestIn */
         KitchenDiningRequestIn: {
             /** Activity Name */
@@ -1358,8 +1492,6 @@ export interface components {
             requester?: components["schemas"]["ExternalRequesterIn"] | null;
             /** Privacy Consent */
             privacy_consent?: true | null;
-            /** Space Id */
-            space_id?: string | null;
             /**
              * Start At
              * Format: date-time
@@ -1375,6 +1507,8 @@ export interface components {
              * @enum {string}
              */
             service: "COCINA" | "COMEDOR";
+            /** Space Ids */
+            space_ids: string[];
             /** Attendees */
             attendees: number;
             /** Responsible Name */
@@ -1524,6 +1658,19 @@ export interface components {
             /** Active */
             active?: boolean | null;
         };
+        /**
+         * ParkingAddonIn
+         * @description Estacionamiento adicional de una solicitud de auditorio (mismo horario).
+         */
+        ParkingAddonIn: {
+            /** Spaces Count */
+            spaces_count: number;
+            /**
+             * Vehicles
+             * @default []
+             */
+            vehicles: components["schemas"]["VehicleIn"][];
+        };
         /** ParkingRequestIn */
         ParkingRequestIn: {
             /** Activity Name */
@@ -1539,8 +1686,6 @@ export interface components {
             requester?: components["schemas"]["ExternalRequesterIn"] | null;
             /** Privacy Consent */
             privacy_consent?: true | null;
-            /** Space Id */
-            space_id?: string | null;
             /**
              * Start At
              * Format: date-time
@@ -1551,6 +1696,8 @@ export interface components {
              * Format: date-time
              */
             end_at: string;
+            /** Space Id */
+            space_id?: string | null;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
@@ -1558,6 +1705,11 @@ export interface components {
             service: "ESTACIONAMIENTO";
             /** Spaces Count */
             spaces_count: number;
+            /**
+             * Vehicles
+             * @default []
+             */
+            vehicles: components["schemas"]["VehicleIn"][];
         };
         /** PoolSegmentOut */
         PoolSegmentOut: {
@@ -1630,6 +1782,8 @@ export interface components {
             check_out_date: string | null;
             /** Requested Units */
             requested_units: number;
+            /** Items */
+            items: components["schemas"]["RequestItemOut"][];
             /** Activity Name */
             activity_name: string;
             /**
@@ -1661,6 +1815,8 @@ export interface components {
             requester: components["schemas"]["RequesterOut"];
             /** Guests */
             guests: components["schemas"]["GuestOut"][];
+            /** Vehicles */
+            vehicles: components["schemas"]["VehicleOut"][];
             /** Assignments */
             assignments: components["schemas"]["AssignmentOut"][];
             /** Events */
@@ -1675,6 +1831,12 @@ export interface components {
             can_cancel: boolean;
             /** Can Resubmit */
             can_resubmit: boolean;
+        };
+        /** RequestItemOut */
+        RequestItemOut: {
+            space: components["schemas"]["ItemSpaceOut"];
+            /** Units */
+            units: number;
         };
         /** RequestPageOut */
         RequestPageOut: {
@@ -1720,6 +1882,8 @@ export interface components {
             check_out_date: string | null;
             /** Requested Units */
             requested_units: number;
+            /** Items */
+            items: components["schemas"]["RequestItemOut"][];
             /** Activity Name */
             activity_name: string;
             /**
@@ -1775,6 +1939,13 @@ export interface components {
             token: string;
             /** Password */
             password: string;
+        };
+        /** RowError */
+        RowError: {
+            /** Row */
+            row: number;
+            /** Message */
+            message: string;
         };
         /**
          * Service
@@ -1989,6 +2160,8 @@ export interface components {
             check_out_date: string | null;
             /** Requested Units */
             requested_units: number;
+            /** Items */
+            items: components["schemas"]["RequestItemOut"][];
             /** Activity Name */
             activity_name: string;
             /**
@@ -2020,6 +2193,8 @@ export interface components {
             requester: components["schemas"]["StaffRequesterOut"];
             /** Guests */
             guests: components["schemas"]["StaffGuestOut"][];
+            /** Vehicles */
+            vehicles: components["schemas"]["VehicleOut"][];
             /** Assignments */
             assignments: components["schemas"]["AssignmentOut"][];
             /** Events */
@@ -2066,6 +2241,8 @@ export interface components {
             check_out_date: string | null;
             /** Requested Units */
             requested_units: number;
+            /** Items */
+            items: components["schemas"]["RequestItemOut"][];
             /** Activity Name */
             activity_name: string;
             /**
@@ -2196,6 +2373,34 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VehicleImportOut */
+        VehicleImportOut: {
+            /** Vehicles */
+            vehicles: components["schemas"]["VehicleRow"][];
+            /** Errors */
+            errors: components["schemas"]["RowError"][];
+        };
+        /** VehicleIn */
+        VehicleIn: {
+            /** Plate */
+            plate: string;
+            /** Description */
+            description?: string | null;
+        };
+        /** VehicleOut */
+        VehicleOut: {
+            /** Plate */
+            plate: string | null;
+            /** Description */
+            description: string | null;
+        };
+        /** VehicleRow */
+        VehicleRow: {
+            /** Plate */
+            plate: string;
+            /** Description */
+            description?: string | null;
         };
         /** VerifyIn */
         VerifyIn: {
@@ -3634,6 +3839,7 @@ export interface operations {
                 requester_type?: components["schemas"]["RequesterType"] | null;
                 page?: number;
                 page_size?: number;
+                sort?: "recent" | "due";
             };
             header?: never;
             path?: never;
@@ -4006,6 +4212,133 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CalendarOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    run_jobs_api_internal_run_jobs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-jobs-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    template_api_vehicles_template_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    import_vehicles_api_vehicles_import_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_import_vehicles_api_vehicles_import_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VehicleImportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_audit_api_admin_audit_get: {
+        parameters: {
+            query?: {
+                entity?: string | null;
+                action?: ("SETTING_UPDATED" | "SPACE_UPDATED" | "BLOCK_CREATED" | "BLOCK_UPDATED" | "BLOCK_DELETED" | "ORG_UNIT_CREATED" | "ORG_UNIT_UPDATED" | "USER_CREATED" | "USER_UPDATED" | "USER_ROLES_CHANGED" | "USER_DEACTIVATED" | "USER_ACTIVATED") | null;
+                actor?: string | null;
+                from?: string | null;
+                to?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPageOut"];
                 };
             };
             /** @description Validation Error */

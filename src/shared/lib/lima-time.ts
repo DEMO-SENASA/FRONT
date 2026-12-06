@@ -72,7 +72,7 @@ function pieces(input: Date | string) {
   const map: Record<string, string> = {}
   for (const p of parts.formatToParts(date)) map[p.type] = p.value.replace(/\.$/, "")
   const hour = map.hour === "24" ? "00" : map.hour
-  return { day: `${map.weekday} ${map.day} ${map.month} ${map.year}`, time: `${hour}:${map.minute}` }
+  return { day: `${map.weekday} ${map.day} ${map.month} ${map.year}`, short: `${map.weekday} ${map.day} ${map.month}`, time: `${hour}:${map.minute}` }
 }
 
 /** p. ej. "lun 15 mar 2027". */
@@ -88,4 +88,10 @@ export function formatLimaDateTime(input: Date | string): string {
 export function formatLimaRange(start: Date | string, end: Date | string): string {
   const s = pieces(start)
   return `${s.day}, ${s.time}–${pieces(end).time}`
+}
+
+/** p. ej. "sáb 5 dic, 17:49" (sin año). */
+export function formatLimaShort(input: Date | string): string {
+  const p = pieces(input)
+  return `${p.short}, ${p.time}`
 }

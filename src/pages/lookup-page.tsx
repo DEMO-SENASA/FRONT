@@ -1,30 +1,24 @@
-import { Link as LinkIcon, Mail } from "lucide-react"
+import { Inbox, Link as LinkIcon, Mail } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 import { useMe } from "@/features/auth/hooks"
 import { GuestFlow } from "@/features/guest/components/guest-flow"
-import { useGuestLogout, useGuestSession } from "@/features/guest/hooks"
+import { VerifiedEmail } from "@/features/guest/components/verified-email"
+import { useGuestSession } from "@/features/guest/hooks"
 import { RequestList } from "@/features/requests/components/request-list"
 import { useGuestRequests } from "@/features/requests/hooks"
 import { PageHeader } from "@/pages/page-header"
+import { EmptyState } from "@/shared/components/empty-state"
 import { Button } from "@/shared/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card"
 
 function GuestRequests({ email }: { email: string }) {
-  const logout = useGuestLogout()
   const [page, setPage] = useState(1)
   const { data, isLoading, error } = useGuestRequests(page)
   return (
     <>
       <PageHeader title="Tus solicitudes" />
-      <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p role="status" className="font-medium">
-          Correo verificado: <span className="break-all">{email}</span>
-        </p>
-        <Button type="button" variant="outline" size="sm" disabled={logout.isPending} onClick={() => logout.mutate()}>
-          Usar otro correo
-        </Button>
-      </div>
+      <VerifiedEmail email={email} />
       <div className="max-w-3xl">
         <RequestList
           page={page}
@@ -34,12 +28,16 @@ function GuestRequests({ email }: { email: string }) {
           error={error}
           detailPath={(r) => `/consultar/${r.code}`}
           empty={
-            <div className="space-y-3 rounded-lg border border-dashed bg-card p-8 text-center">
-              <p className="font-medium">Aún no tienes solicitudes con este correo.</p>
-              <Button asChild>
-                <Link to="/solicitar">Solicitar un espacio</Link>
-              </Button>
-            </div>
+            <EmptyState
+              icon={Inbox}
+              title="Aún no tienes solicitudes con este correo."
+              description="Cuando envíes una solicitud aparecerá aquí, con su estado y los pasos que siguen."
+              action={
+                <Button asChild>
+                  <Link to="/solicitar">Solicitar un espacio</Link>
+                </Button>
+              }
+            />
           }
         />
       </div>

@@ -115,3 +115,10 @@
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
+
+/* Móvil: el foco no queda bajo la barra fija de acciones del asistente. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}

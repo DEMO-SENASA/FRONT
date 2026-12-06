@@ -3,6 +3,7 @@ import { FormAlert } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import { ApiError } from "@/shared/api/client"
 import { Button } from "@/shared/components/ui/button"
+import { Skeleton } from "@/shared/components/ui/skeleton"
 import type { RequestScope } from "../api"
 import { useRequestDetail } from "../hooks"
 import { RequestDetailView } from "./request-detail-view"
@@ -19,7 +20,14 @@ export function RequestDetailLoader({ scope, correctPath, backTo, enabled = true
       <Button asChild variant="link" className="h-auto p-0">
         <Link to={backTo.to}>← {backTo.label}</Link>
       </Button>
-      {isLoading && enabled && <p role="status" className="text-muted-foreground">Cargando solicitud…</p>}
+      {isLoading && enabled && (
+        <div role="status" className="space-y-4">
+          <span className="sr-only">Cargando solicitud…</span>
+          <Skeleton className="h-12 w-2/3" />
+          <Skeleton className="h-24 w-full" />
+          <Skeleton className="h-40 w-full" />
+        </div>
+      )}
       {notFound && (
         <div role="alert" className="space-y-3 rounded-md border bg-card p-5">
           <p className="font-semibold">

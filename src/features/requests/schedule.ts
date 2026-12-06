@@ -1,4 +1,5 @@
 import { z } from "zod"
+import type { KitchenChoice } from "@/features/catalog/services"
 import type { AvailabilityOut, Service, SpaceOut } from "@/shared/api/types"
 import {
   addDays,
@@ -20,9 +21,11 @@ export type ScheduleValues = {
   checkOut: string
   /** Plazas (estacionamiento) o habitaciones (hospedaje), como texto del campo. */
   units: string
+  /** Solo cocina/comedor: qué espacios se piden. */
+  kitchen: KitchenChoice
 }
 
-export const emptySchedule: ScheduleValues = { date: "", startTime: "", endTime: "", checkIn: "", checkOut: "", units: "1" }
+export const emptySchedule: ScheduleValues = { date: "", startTime: "", endTime: "", checkIn: "", checkOut: "", units: "1", kitchen: "COCINA" }
 
 export type ScheduleContext = {
   service: Service
@@ -89,6 +92,19 @@ export function buildSlots(
   return slots
 }
 
+/** "30 min", "2 h", "1 h 30 min". */
+export function durationText(minutes: number): string {
+  const h = Math.floor(minutes / 60)
+  const m = minutes % 60
+  return [h ? `${h} h` : "", m ? `${m} min` : ""].filter(Boolean).join(" ")
+}
+
+/** Momento del día de una franja, para agruparlas en la grilla. */
+export function dayPart(time: string): "Mañana" | "Tarde" | "Noche" {
+  const hour = timeToMinutes(time) / 60
+  return hour < 12 ? "Mañana" : hour < 18 ? "Tarde" : "Noche"
+}
+
 /** Todas las franjas entre `start` (incluida) y `end` (excluida) están libres. */
 export function rangeIsFree(slots: Slot[], start: string, end: string): boolean {
   const range = slots.filter((s) => s.time >= start && s.time < end)
@@ -153,4 +169,27 @@ export function validateSchedule(values: ScheduleValues, ctx: ScheduleContext): 
     }
   }
   return errors
+}
+
+// ---- Varios espacios en un mismo horario (cocina y comedor) ----
+
+/** Un espacio "virtual" que cumple las reglas de todos: apertura más tardía, cierre más temprano, mayor anticipación. */
+export function mergeSpaces(spaces: SpaceOut[]): SpaceOut | undefined {
+  const [first, ...rest] = spaces
+  if (!first) return undefined
+  return rest.reduce<SpaceOut>(
+    (m, s) => ({
+      ...m,
+      open_time: s.open_time > m.open_time ? s.open_time : m.open_time,
+      close_time: s.close_time < m.close_time ? s.close_time : m.close_time,
+      min_advance_minutes: Math.max(m.min_advance_minutes, s.min_advance_minutes),
+    }),
+    first,
+  )
+}
+
+/** Une la ocupación de varios espacios: una franja está libre solo si lo está en todos. */
+export function mergeAvailability(list: (AvailabilityOut | undefined)[]): AvailabilityOut | undefined {
+  const [first, ...rest] = list.filter((a): a is AvailabilityOut => !!a)
+  return first && rest.reduce<AvailabilityOut>((m, a) => ({ ...m, intervals: [...m.intervals, ...a.intervals], segments: [...m.segments, ...a.segments] }), first)
 }

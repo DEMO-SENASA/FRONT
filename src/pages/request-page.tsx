@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router"
 import { useMe } from "@/features/auth/hooks"
 import { isService } from "@/features/catalog/services"
 import { GuestFlow } from "@/features/guest/components/guest-flow"
-import { useGuestLogout, useGuestSession } from "@/features/guest/hooks"
+import { VerifiedEmail } from "@/features/guest/components/verified-email"
+import { useGuestSession } from "@/features/guest/hooks"
 import { RequestWizard } from "@/features/requests/components/request-wizard"
 import { PageHeader } from "@/pages/page-header"
 import { Button } from "@/shared/components/ui/button"
@@ -14,7 +15,6 @@ const NEW_REQUEST = "/app/nueva"
 export function RequestPage() {
   const { data: me } = useMe()
   const { data: session } = useGuestSession()
-  const logout = useGuestLogout()
   const [params] = useSearchParams()
   const preset = params.get("servicio")
   const internalPath = isService(preset) ? `${NEW_REQUEST}?servicio=${preset}` : NEW_REQUEST
@@ -24,14 +24,7 @@ export function RequestPage() {
     return (
       <>
         <PageHeader title="Solicitar un espacio" />
-        <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <p role="status" className="font-medium">
-            Correo verificado: <span className="break-all">{session.email}</span>
-          </p>
-          <Button type="button" variant="outline" size="sm" disabled={logout.isPending} onClick={() => logout.mutate()}>
-            Usar otro correo
-          </Button>
-        </div>
+        <VerifiedEmail email={session.email} />
         <div className="max-w-3xl">
           <RequestWizard mode="guest" />
         </div>

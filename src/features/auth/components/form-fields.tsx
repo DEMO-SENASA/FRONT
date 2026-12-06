@@ -58,9 +58,9 @@ export function TextAreaField({ label, error, hint, optional, id, className, ...
           aria-invalid={!!error}
           aria-describedby={describedBy}
           className={cn(
-            "w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-base shadow-xs outline-none md:text-sm",
+            "w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base shadow-xs outline-none md:text-sm",
             "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:opacity-50",
+            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60",
             className,
           )}
           {...props}
@@ -90,9 +90,9 @@ export function SelectField({
           aria-invalid={!!error}
           aria-describedby={describedBy}
           className={cn(
-            "h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 py-1 text-base shadow-xs outline-none md:text-sm",
+            "h-9 w-full min-w-0 rounded-md border border-input bg-card px-3 py-1 text-base shadow-xs outline-none md:text-sm",
             "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:opacity-50",
+            "aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60",
             className,
           )}
           {...props}

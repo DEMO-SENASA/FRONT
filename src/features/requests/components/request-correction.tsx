@@ -3,6 +3,7 @@ import { toast } from "sonner"
 import { FormAlert } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import { Button } from "@/shared/components/ui/button"
+import { Skeleton } from "@/shared/components/ui/skeleton"
 import type { RequestScope } from "../api"
 import { useRequestDetail } from "../hooks"
 import { RequestWizard } from "./request-wizard"
@@ -12,7 +13,15 @@ export function RequestCorrection({ scope, detailPath }: { scope: Exclude<Reques
   const navigate = useNavigate()
   const { data, error, isLoading } = useRequestDetail(scope)
 
-  if (isLoading) return <p role="status" className="text-muted-foreground">Cargando solicitud…</p>
+  if (isLoading) {
+    return (
+      <div role="status" className="space-y-4">
+        <span className="sr-only">Cargando solicitud…</span>
+        <Skeleton className="h-12 w-2/3" />
+        <Skeleton className="h-40 w-full" />
+      </div>
+    )
+  }
   if (error) return <FormAlert message={errorMessage(error)} />
   if (!data) return null
   if (!data.can_resubmit) {

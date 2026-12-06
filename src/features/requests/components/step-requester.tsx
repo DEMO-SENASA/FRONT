@@ -51,7 +51,7 @@ export function StepInternalRequester({ me, orgUnitId, serverError, onBack, onNe
 }
 
 /** Solicitante externo (invitado): datos de contacto, documento y consentimiento (Ley 29733). */
-export function StepGuestRequester({ email, value, serverError, onBack, onNext }: Common & { email: string; value: RequesterValues; onNext: (v: RequesterValues) => void }) {
+export function StepGuestRequester({ value, serverError, onBack, onNext }: Common & { value: RequesterValues; onNext: (v: RequesterValues) => void }) {
   const {
     register,
     control,
@@ -64,9 +64,6 @@ export function StepGuestRequester({ email, value, serverError, onBack, onNext }
   return (
     <form onSubmit={handleSubmit(onNext)} noValidate className="space-y-5">
       <FormAlert message={serverError} />
-      <p className="text-sm text-muted-foreground">
-        Correo verificado: <strong className="break-all text-foreground">{email}</strong>
-      </p>
       <TextField label="Nombre completo" autoComplete="name" error={errors.full_name?.message} {...register("full_name")} />
       <TextField label="Teléfono" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone?.message} {...register("phone")} />
       <div className="grid gap-4 sm:grid-cols-2">

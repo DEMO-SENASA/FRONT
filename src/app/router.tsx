@@ -9,7 +9,7 @@ import { RequestPage } from "@/pages/request-page"
 import { LoginPage } from "@/pages/login-page"
 import { MyRequestsPage } from "@/pages/my-requests-page"
 import { NewRequestPage } from "@/pages/new-request-page"
-import { AdminPlaceholderPage } from "@/pages/admin-placeholder-page"
+import { AuditPage, BlocksPage, CalendarPage, OrgUnitsPage, SettingsPage, SpacesPage } from "@/pages/management-pages"
 import { RegisterPage } from "@/pages/register-page"
 import { ActivatePage } from "@/pages/activate-page"
 import { ForgotPasswordPage } from "@/pages/forgot-password-page"
@@ -18,6 +18,7 @@ import { RequireAuth } from "@/features/auth/components/require-auth"
 import { RequireRoles } from "@/features/auth/components/require-roles"
 import { GuestCorrectionPage, GuestRequestPage, TrackingPage } from "@/pages/guest-request-pages"
 import { InternalCorrectionPage, InternalRequestPage } from "@/pages/internal-request-pages"
+import { StaffInboxPage, StaffRequestPage } from "@/pages/staff-pages"
 import { NotFoundPage } from "@/pages/not-found-page"
 
 export const routes: RouteObject[] = [
@@ -57,14 +58,23 @@ export const routes: RouteObject[] = [
             path: "gestion",
             element: <AdminLayout />,
             children: [
-              { index: true, element: <AdminPlaceholderPage title="Bandeja" /> },
-              { path: "calendario", element: <AdminPlaceholderPage title="Calendario" /> },
-              { path: "espacios", element: <AdminPlaceholderPage title="Espacios" /> },
+              { index: true, element: <StaffInboxPage /> },
+              { path: "solicitudes/:id", element: <StaffRequestPage /> },
+              { path: "calendario", element: <CalendarPage /> },
+              {
+                element: <RequireRoles roles={["REVISOR", "ADMIN"]} />,
+                children: [{ path: "bloqueos", element: <BlocksPage /> }],
+              },
               {
                 element: <RequireRoles roles={["ADMIN"]} />,
-                children: [{ path: "usuarios", element: <UsersPage /> }],
+                children: [
+                  { path: "espacios", element: <SpacesPage /> },
+                  { path: "usuarios", element: <UsersPage /> },
+                  { path: "unidades", element: <OrgUnitsPage /> },
+                  { path: "parametros", element: <SettingsPage /> },
+                  { path: "auditoria", element: <AuditPage /> },
+                ],
               },
-              { path: "parametros", element: <AdminPlaceholderPage title="Parámetros" /> },
             ],
           },
         ],

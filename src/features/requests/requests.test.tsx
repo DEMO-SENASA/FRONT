@@ -50,13 +50,15 @@ const created = {
   service: "AUDITORIO",
   status: "PENDIENTE",
   space: { id: "s-aud", code: "AUD", name: "Auditorio" },
+  items: [{ space: { id: "s-aud", code: "AUD", name: "Auditorio", service: "AUDITORIO" }, units: 1 }],
+  vehicles: [],
   start_at: toLimaISO(DAY, "10:00"),
   end_at: toLimaISO(DAY, "11:00"),
   check_in_date: null,
   check_out_date: null,
   activity_name: "Taller",
   response_due_at: toLimaISO(DAY, "12:00"),
-} as RequestDetailOut
+} as unknown as RequestDetailOut
 
 const base = (extra: ApiMocks = {}): ApiMocks => ({
   "GET /auth/me": { body: me },
@@ -71,13 +73,13 @@ const base = (extra: ApiMocks = {}): ApiMocks => ({
 const next = (user: ReturnType<typeof userEvent.setup>) => user.click(screen.getByRole("button", { name: "Siguiente" }))
 
 async function chooseAuditorium(user: ReturnType<typeof userEvent.setup>) {
+  // Al elegir la tarjeta se avanza solo al paso de horario.
   await user.click(await screen.findByRole("radio", { name: /Auditorio/ }))
-  await next(user)
 }
 
 async function pickHours(user: ReturnType<typeof userEvent.setup>) {
   fireEvent.change(await screen.findByLabelText("Fecha"), { target: { value: DAY } })
-  await user.click(await screen.findByRole("button", { name: /^10:00 a 10:30, Libre/ }))
+  await user.click(await screen.findByRole("button", { name: /^10:00 a 10:30/ }))
   await user.selectOptions(screen.getByLabelText("Hora de fin"), "11:00")
   await next(user)
 }
@@ -151,9 +153,9 @@ describe("asistente interno", () => {
     renderApp("/app/nueva?servicio=AUDITORIO")
     await chooseAuditorium(user)
     fireEvent.change(await screen.findByLabelText("Fecha"), { target: { value: DAY } })
-    await waitFor(() => expect(screen.getByRole("button", { name: /^10:00 a 10:30, Ocupado/ })).toBeDisabled())
+    await waitFor(() => expect(screen.getByRole("button", { name: /^10:00 a 10:30, ocupado/ })).toBeDisabled())
     expect(screen.getByRole("option", { name: "10:00 (ocupado)" })).toBeDisabled()
-    expect(screen.getByRole("button", { name: /^11:00 a 11:30, Libre/ })).toBeEnabled()
+    expect(screen.getByRole("button", { name: /^11:00 a 11:30$/ })).toBeEnabled()
   })
 
   it("bloquea Siguiente si la anticipación es menor a 24 h", async () => {
@@ -232,7 +234,7 @@ describe("asistente de invitado", () => {
     })
     const user = userEvent.setup()
     renderApp("/solicitar?servicio=AUDITORIO")
-    expect(await screen.findByText(/Correo verificado:/)).toHaveTextContent("ext@correo.com")
+    expect(await screen.findByText(/Verificado:/)).toHaveTextContent("ext@correo.com")
     expect(await screen.findByRole("radio", { name: /Auditorio/ })).toBeChecked()
     await next(user)
     await pickHours(user)
@@ -251,5 +253,89 @@ describe("asistente de invitado", () => {
     await user.click(screen.getByRole("checkbox", { name: /Autorizo el tratamiento/ }))
     await next(user)
     expect(await screen.findByRole("heading", { name: "Revisa y envía" })).toBeInTheDocument()
+  })
+})
+
+describe("asistente: avance y horario (UX)", () => {
+  it("al elegir una tarjeta de servicio avanza solo, también con teclado", async () => {
+    mockApi(base())
+    const user = userEvent.setup()
+    renderApp("/app/nueva")
+    await user.click(await screen.findByRole("radio", { name: /Auditorio/ }))
+    expect(await screen.findByRole("heading", { name: "Fecha y horario" })).toBeInTheDocument()
+  })
+
+  it("con el teclado (Espacio) también avanza", async () => {
+    mockApi(base())
+    const user = userEvent.setup()
+    renderApp("/app/nueva")
+    const radio = await screen.findByRole("radio", { name: /Auditorio/ })
+    radio.focus()
+    await user.keyboard(" ")
+    expect(await screen.findByRole("heading", { name: "Fecha y horario" })).toBeInTheDocument()
+  })
+
+  it("con ?servicio= queda preseleccionado y no avanza hasta pulsar Siguiente", async () => {
+    mockApi(base())
+    const user = userEvent.setup()
+    renderApp("/app/nueva?servicio=AUDITORIO")
+    expect(await screen.findByRole("radio", { name: /Auditorio/ })).toBeChecked()
+    expect(screen.getByRole("heading", { name: "Elige el servicio" })).toBeInTheDocument()
+    await next(user)
+    expect(await screen.findByRole("heading", { name: "Fecha y horario" })).toBeInTheDocument()
+  })
+
+  it("elige el rango tocando inicio y fin en la grilla, y un bloque ocupado no hace nada", async () => {
+    mockApi(
+      base({
+        "GET /availability": {
+          body: { ...emptyAvailability, intervals: [{ start_at: toLimaISO(DAY, "13:00"), end_at: toLimaISO(DAY, "13:30"), kind: "RESERVED" }] },
+        },
+      }),
+    )
+    const user = userEvent.setup()
+    renderApp("/app/nueva?servicio=AUDITORIO")
+    await chooseAuditorium(user)
+    fireEvent.change(await screen.findByLabelText("Fecha"), { target: { value: DAY } })
+    expect(await screen.findByRole("group", { name: "Mañana" })).toBeInTheDocument()
+    expect(screen.getByRole("group", { name: "Tarde" })).toBeInTheDocument()
+
+    await user.click(await screen.findByRole("button", { name: /^10:00 a 10:30$/ }))
+    expect(screen.getByLabelText("Hora de inicio")).toHaveValue("10:00")
+    expect(screen.getByLabelText("Hora de fin")).toHaveValue("10:30")
+    // Segundo toque posterior: el fin es el final de ese bloque.
+    await user.click(screen.getByRole("button", { name: /^11:30 a 12:00$/ }))
+    expect(screen.getByLabelText("Hora de fin")).toHaveValue("12:00")
+    expect(screen.getByText(/10:00–12:00 \(2 h\)/)).toBeInTheDocument()
+
+    // Tocar un ocupado no cambia nada.
+    await user.click(screen.getByRole("button", { name: /^13:00 a 13:30, ocupado$/ }))
+    expect(screen.getByLabelText("Hora de fin")).toHaveValue("12:00")
+
+    // Un rango que incluye el ocupado muestra error.
+    await user.click(screen.getByRole("button", { name: /^12:00 a 12:30$/ }))
+    await user.click(screen.getByRole("button", { name: /^14:00 a 14:30$/ }))
+    expect(screen.getByLabelText("Hora de fin")).toHaveValue("14:30")
+    expect(await screen.findByText("El horario elegido cruza franjas ocupadas o bloqueadas.")).toBeInTheDocument()
+  })
+
+  it("Editar en Revisión vuelve al paso y, al pulsar Siguiente, regresa a Revisión", async () => {
+    mockApi(base())
+    const user = userEvent.setup()
+    renderApp("/app/nueva?servicio=AUDITORIO")
+    await chooseAuditorium(user)
+    await pickHours(user)
+    await fillActivity(user)
+    await next(user)
+    expect(await screen.findByRole("heading", { name: "Revisa y envía" })).toBeInTheDocument()
+
+    await user.click(screen.getByRole("button", { name: "Editar Actividad" }))
+    const name = await screen.findByLabelText("Nombre de la actividad")
+    expect(name).toHaveValue("Taller")
+    await user.clear(name)
+    await user.type(name, "Taller corregido")
+    await next(user)
+    expect(await screen.findByRole("heading", { name: "Revisa y envía" })).toBeInTheDocument()
+    expect(screen.getByText("Taller corregido")).toBeInTheDocument()
   })
 })

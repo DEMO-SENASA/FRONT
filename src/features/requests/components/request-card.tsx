@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import { SERVICE_INFO } from "@/features/catalog/services"
+import { SERVICE_INFO, serviceLabel } from "@/features/catalog/services"
 import type { RequestSummaryOut } from "@/shared/api/types"
 import { formatLimaDate, formatLimaDateTime, formatLimaRange } from "@/shared/lib/lima-time"
 import { IN_PROGRESS } from "../status"
@@ -14,7 +14,7 @@ export function RequestCard({ request: r, to }: { request: RequestSummaryOut; to
     <li>
       <Link
         to={to}
-        className="block rounded-lg border bg-card p-4 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="block rounded-lg border bg-card p-4 transition-colors hover:bg-accent motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
@@ -22,8 +22,8 @@ export function RequestCard({ request: r, to }: { request: RequestSummaryOut; to
             <p className="mt-1 flex items-center gap-2 text-sm">
               <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               <span>
-                {info.label}
-                {r.space && !lodging ? ` · ${r.space.name}` : ""}
+                {serviceLabel(r.service, r.items)}
+                {!lodging && r.items.length > 0 ? ` · ${r.items.map((i) => i.space.name).join(" + ")}` : r.space && !lodging ? ` · ${r.space.name}` : ""}
               </span>
             </p>
           </div>
@@ -34,7 +34,7 @@ export function RequestCard({ request: r, to }: { request: RequestSummaryOut; to
           {lodging ? `${formatLimaDate(r.check_in_date!)} → ${formatLimaDate(r.check_out_date!)}` : formatLimaRange(r.start_at, r.end_at)}
         </p>
         {IN_PROGRESS.includes(r.status) && r.response_due_at && (
-          <p className="mt-1 text-sm text-muted-foreground">Responder antes de: {formatLimaDateTime(r.response_due_at)}</p>
+          <p className="mt-1 text-sm text-muted-foreground">Te responderemos a más tardar el {formatLimaDateTime(r.response_due_at)}</p>
         )}
       </Link>
     </li>

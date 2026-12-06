@@ -1,7 +1,8 @@
-import type { RequestIn, Service, SpaceOut } from "@/shared/api/types"
+import { isKitchenService, kitchenServiceFor } from "@/features/catalog/services"
+import type { RequestIn, Service, SpaceOut, VehicleIn } from "@/shared/api/types"
 import { toLimaISO } from "@/shared/lib/lima-time"
 import type { ScheduleValues } from "./schedule"
-import type { ActivityValues, RequesterValues } from "./schemas"
+import { normalizePlate, type ActivityValues, type RequesterValues } from "./schemas"
 
 export type WizardData = {
   service: Service | null
@@ -11,11 +12,18 @@ export type WizardData = {
   orgUnitId: string
 }
 
+/** Servicio que se envía al BACK: en cocina/comedor depende de la elección (COCINA si incluye la cocina). */
+export const effectiveService = (data: Pick<WizardData, "service" | "schedule">): Service | null =>
+  isKitchenService(data.service) ? kitchenServiceFor(data.schedule.kitchen) : data.service
+
+const vehiclesOf = (a: ActivityValues): VehicleIn[] =>
+  a.parking.vehicles.map((v) => ({ plate: normalizePlate(v.plate), description: v.description.trim() || null }))
+
 /**
  * Arma el cuerpo de `POST /requests` o `/guest/requests` según el servicio.
  * En un reenvío (`resubmit`) el invitado no vuelve a enviar sus datos de contacto ni el consentimiento.
  */
-export function buildPayload(data: WizardData, space: SpaceOut | undefined, mode: "internal" | "guest", resubmit = false): RequestIn {
+export function buildPayload(data: WizardData, spaces: SpaceOut[], mode: "internal" | "guest", resubmit = false): RequestIn {
   const { schedule: s, activity: a, requester: r } = data
   const orgUnit = mode === "guest" ? r.org_unit_id : data.orgUnitId
   const common = {
@@ -37,13 +45,23 @@ export function buildPayload(data: WizardData, space: SpaceOut | undefined, mode
         }
       : {}),
   }
-  const hours = { space_id: space?.id ?? null, start_at: toLimaISO(s.date, s.startTime), end_at: toLimaISO(s.date, s.endTime) }
-  switch (data.service) {
+  const times = { start_at: toLimaISO(s.date, s.startTime), end_at: toLimaISO(s.date, s.endTime) }
+  const hours = { space_id: spaces[0]?.id ?? null, ...times }
+  const service = effectiveService(data)
+  switch (service) {
     case "AUDITORIO":
-      return { ...common, ...hours, service: "AUDITORIO", attendees: Number(a.attendees), responsible_name: a.responsible_name.trim(), external_participation: a.external_participation }
+      return {
+        ...common,
+        ...hours,
+        service: "AUDITORIO",
+        attendees: Number(a.attendees),
+        responsible_name: a.responsible_name.trim(),
+        external_participation: a.external_participation,
+        parking: a.parking.enabled ? { spaces_count: Number(a.parking.count), vehicles: vehiclesOf(a) } : null,
+      }
     case "COCINA":
     case "COMEDOR":
-      return { ...common, ...hours, service: data.service, attendees: Number(a.attendees), responsible_name: a.responsible_name.trim() }
+      return { ...common, ...times, service, space_ids: spaces.map((sp) => sp.id), attendees: Number(a.attendees), responsible_name: a.responsible_name.trim() }
     case "HOSPEDAJE":
       return {
         ...common,
@@ -55,6 +73,6 @@ export function buildPayload(data: WizardData, space: SpaceOut | undefined, mode
         guests: a.guests.map((g) => ({ ...g, full_name: g.full_name.trim(), doc_number: g.doc_number.trim(), organization: g.organization.trim() || null })),
       }
     default:
-      return { ...common, ...hours, service: "ESTACIONAMIENTO", spaces_count: Number(s.units) }
+      return { ...common, ...hours, service: "ESTACIONAMIENTO", spaces_count: Number(s.units), vehicles: vehiclesOf(a) }
   }
 }

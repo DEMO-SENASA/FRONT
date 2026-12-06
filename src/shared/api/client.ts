@@ -1,6 +1,6 @@
 import type { ApiErrorBody } from "./types"
 
-const API_BASE = "/api"
+export const API_BASE = "/api"
 
 export class ApiError extends Error {
   readonly status: number
@@ -34,7 +34,9 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
   const { body, headers, ...rest } = options
   const finalHeaders = new Headers(headers)
   finalHeaders.set("Accept", "application/json")
-  if (body !== undefined) finalHeaders.set("Content-Type", "application/json")
+  // Con FormData el navegador fija el Content-Type (con el boundary); no se debe forzar.
+  const multipart = typeof FormData !== "undefined" && body instanceof FormData
+  if (body !== undefined && !multipart) finalHeaders.set("Content-Type", "application/json")
 
   let response: Response
   try {
@@ -42,7 +44,7 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
       ...rest,
       headers: finalHeaders,
       credentials: "include",
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : multipart ? (body as FormData) : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, "NETWORK_ERROR", "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.")

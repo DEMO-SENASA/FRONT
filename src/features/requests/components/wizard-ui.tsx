@@ -43,6 +43,10 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
   )
 }
 
+/**
+ * Atrás / Siguiente. En móvil (< md) van en una barra fija inferior (respeta el área segura del equipo);
+ * el espaciador evita que la barra tape el final del formulario.
+ */
 export function StepActions({
   onBack,
   nextLabel = "Siguiente",
@@ -53,18 +57,26 @@ export function StepActions({
   pending?: boolean
 }) {
   return (
-    <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-      {onBack ? (
-        <Button type="button" variant="outline" size="lg" onClick={onBack} disabled={pending}>
-          Atrás
+    <>
+      <div aria-hidden="true" className="h-20 md:hidden" />
+      <div
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-30 flex gap-3 border-t bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+          "md:static md:z-auto md:mt-6 md:justify-between md:border-0 md:bg-transparent md:p-0",
+        )}
+      >
+        {onBack ? (
+          <Button type="button" variant="outline" size="lg" className="h-11 flex-1 md:h-10 md:flex-none" onClick={onBack} disabled={pending}>
+            Atrás
+          </Button>
+        ) : (
+          <span className="hidden md:block" />
+        )}
+        <Button type="submit" size="lg" className="h-11 flex-1 md:h-10 md:flex-none" disabled={pending}>
+          {nextLabel}
         </Button>
-      ) : (
-        <span />
-      )}
-      <Button type="submit" size="lg" disabled={pending}>
-        {nextLabel}
-      </Button>
-    </div>
+      </div>
+    </>
   )
 }
 

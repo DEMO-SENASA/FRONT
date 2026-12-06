@@ -1,5 +1,6 @@
 import { errorMessage } from "@/features/auth/error-messages"
 import { ApiError } from "@/shared/api/client"
+import type { SpaceOut } from "@/shared/api/types"
 import { advanceText } from "./schedule"
 
 export type WizardStepId = "service" | "schedule" | "activity" | "requester" | "review"
@@ -20,14 +21,21 @@ const STEP_BY_CODE: Record<string, WizardStepId> = {
 export const stepForError = (error: unknown): WizardStepId =>
   (error instanceof ApiError && STEP_BY_CODE[error.code]) || "review"
 
-/** Mensaje en español de un error al crear la solicitud. */
-export function requestErrorMessage(error: unknown): string {
+/** Nombre del espacio que falló (`details.space_code`): el del catálogo si se conoce; si no, el código. */
+function failedSpace(error: ApiError, spaces: SpaceOut[]): string | null {
+  const code = (error.details as { space_code?: string } | null)?.space_code
+  return code ? (spaces.find((s) => s.code === code)?.name ?? code) : null
+}
+
+/** Mensaje en español de un error al crear la solicitud. `spaces` sirve para nombrar el espacio que falló. */
+export function requestErrorMessage(error: unknown, spaces: SpaceOut[] = []): string {
   if (!(error instanceof ApiError)) return errorMessage(error)
+  const failed = failedSpace(error, spaces)
   switch (error.code) {
     case "SLOT_UNAVAILABLE":
-      return "Ese horario ya no está disponible. Elige otro."
+      return failed ? `${failed} ya no está disponible en ese horario. Elige otro.` : "Ese horario ya no está disponible. Elige otro."
     case "SLOT_BLOCKED":
-      return "El espacio está bloqueado en ese horario. Elige otro."
+      return failed ? `${failed} está bloqueado en ese horario. Elige otro.` : "El espacio está bloqueado en ese horario. Elige otro."
     case "ADVANCE_TOO_SHORT": {
       const minutes = (error.details as { min_advance_minutes?: number } | null)?.min_advance_minutes
       return minutes
@@ -35,9 +43,9 @@ export function requestErrorMessage(error: unknown): string {
         : "Las reservas se solicitan con más anticipación. Elige una fecha posterior."
     }
     case "SPACE_INVALID":
-      return "El espacio elegido ya no está disponible. Vuelve a elegirlo."
+      return failed ? `${failed} ya no está disponible. Vuelve a elegirlo.` : "El espacio elegido ya no está disponible. Vuelve a elegirlo."
     case "CAPACITY_EXCEEDED":
-      return "La cantidad indicada supera la capacidad del espacio."
+      return failed ? `La cantidad indicada supera la capacidad de ${failed}.` : "La cantidad indicada supera la capacidad del espacio."
     case "ACTIVITY_TYPE_INVALID":
       return "El tipo de actividad no es válido para este servicio. Elige otro."
     case "REQUESTER_REQUIRED":

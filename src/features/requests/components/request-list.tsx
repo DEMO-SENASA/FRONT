@@ -3,6 +3,7 @@ import { FormAlert } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import type { RequestPageOut } from "@/shared/api/types"
 import { Button } from "@/shared/components/ui/button"
+import { Skeleton } from "@/shared/components/ui/skeleton"
 import { PAGE_SIZE } from "../api"
 import { RequestCard } from "./request-card"
 
@@ -18,7 +19,16 @@ type Props = {
 
 /** Lista paginada de solicitudes con estados de carga, error y vacío. */
 export function RequestList({ page, onPage, data, loading, error, detailPath, empty }: Props) {
-  if (loading) return <p role="status" className="text-muted-foreground">Cargando solicitudes…</p>
+  if (loading) {
+    return (
+      <div role="status" className="space-y-3">
+        <span className="sr-only">Cargando solicitudes…</span>
+        {[0, 1, 2].map((i) => (
+          <Skeleton key={i} className="h-28 w-full rounded-lg" />
+        ))}
+      </div>
+    )
+  }
   if (error) return <FormAlert message={errorMessage(error)} />
   if (!data || data.items.length === 0) return <>{empty}</>
   const pages = Math.max(1, Math.ceil(data.total / (data.page_size || PAGE_SIZE)))

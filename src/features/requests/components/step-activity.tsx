@@ -4,31 +4,41 @@ import { useMemo } from "react"
 import { Controller, useFieldArray, useForm } from "react-hook-form"
 import { FormAlert, SelectField, TextAreaField, TextField } from "@/features/auth/components/form-fields"
 import { useActivityTypes } from "@/features/catalog/hooks"
-import type { Service, SpaceOut } from "@/shared/api/types"
+import type { Service } from "@/shared/api/types"
 import { Button } from "@/shared/components/ui/button"
 import { Checkbox } from "@/shared/components/ui/checkbox"
 import { Label } from "@/shared/components/ui/label"
 import { activitySchema, emptyGuest, GUEST_DOC_TYPES, WITH_ATTENDEES, type ActivityValues } from "../schemas"
+import { ParkingFields } from "./parking-fields"
 import { StepActions } from "./wizard-ui"
 
 type Props = {
   service: Service
-  space: SpaceOut | undefined
+  /** Capacidad de asistentes (la menor si hay varios espacios) y, si son varios, el nombre del que limita. */
+  capacity: number | null
+  capacityLabel?: string
+  /** Habitaciones (hospedaje) o plazas (estacionamiento solo) pedidas en el paso anterior. */
   rooms: number
+  parkingCapacity: number
   value: ActivityValues
   serverError?: string | null
   onBack: () => void
   onNext: (values: ActivityValues) => void
+  /** Cambia las plazas pedidas del estacionamiento solo (paso del horario). */
+  onUnitsChange: (units: number) => void
 }
 
-export function StepActivity({ service, space, rooms, value, serverError, onBack, onNext }: Props) {
+export function StepActivity({ service, capacity, capacityLabel, rooms, parkingCapacity, value, serverError, onBack, onNext, onUnitsChange }: Props) {
   const lodging = service === "HOSPEDAJE"
-  const capacity = space?.capacity ?? null
   const types = useActivityTypes(service)
-  const schema = useMemo(() => activitySchema(service, WITH_ATTENDEES.includes(service) ? capacity : null, rooms), [service, capacity, rooms])
+  const schema = useMemo(
+    () => activitySchema(service, WITH_ATTENDEES.includes(service) ? capacity : null, rooms, { parkingCapacity, parkingUnits: rooms, capacityLabel }),
+    [service, capacity, capacityLabel, rooms, parkingCapacity],
+  )
   const {
     register,
     control,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm<ActivityValues>({
@@ -59,7 +69,7 @@ export function StepActivity({ service, space, rooms, value, serverError, onBack
           inputMode="numeric"
           min={1}
           max={capacity ?? undefined}
-          hint={capacity ? `Capacidad máxima: ${capacity} personas.` : undefined}
+          hint={capacity ? `Capacidad máxima: ${capacity} personas${capacityLabel ? ` (${capacityLabel})` : ""}.` : undefined}
           error={errors.attendees?.message}
           {...register("attendees")}
         />
@@ -86,6 +96,9 @@ export function StepActivity({ service, space, rooms, value, serverError, onBack
           </Label>
         </div>
       )}
+
+      {service === "AUDITORIO" && <ParkingFields control={control} register={register} errors={errors} mode="addon" capacity={parkingCapacity} onPlacesChange={(n) => setValue("parking.count", String(n))} />}
+      {service === "ESTACIONAMIENTO" && <ParkingFields control={control} register={register} errors={errors} mode="solo" capacity={parkingCapacity} units={rooms} onPlacesChange={onUnitsChange} />}
 
       {lodging && (
         <fieldset className="space-y-4">

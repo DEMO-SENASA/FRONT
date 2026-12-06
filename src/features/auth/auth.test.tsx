@@ -100,12 +100,12 @@ describe("guardas", () => {
     expect(await screen.findByText("No tienes permiso para ver esta sección.")).toBeInTheDocument()
   })
 
-  it("ADMIN entra a usuarios y ve su nombre y Cerrar sesión", async () => {
+  it("ADMIN entra a usuarios y el menú de usuario ofrece Cerrar sesión", async () => {
     mockApi({ "GET /auth/me": { body: me(["ADMIN"]) } })
     renderApp("/gestion/usuarios")
     expect(await screen.findByRole("heading", { name: "Usuarios" })).toBeInTheDocument()
-    expect(screen.getByText("Ana Pérez")).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Cerrar sesión" })).toBeInTheDocument()
+    await userEvent.setup().click(screen.getByRole("button", { name: /Menú de usuario/ }))
+    expect(await screen.findByRole("menuitem", { name: "Cerrar sesión" })).toBeInTheDocument()
   })
 })
 

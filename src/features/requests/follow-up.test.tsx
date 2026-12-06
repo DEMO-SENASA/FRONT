@@ -18,6 +18,7 @@ const summary = (over: Partial<RequestSummaryOut> = {}): RequestSummaryOut => ({
   service: "AUDITORIO",
   status: "PENDIENTE",
   space: { id: "s-aud", code: "AUD", name: "Auditorio" },
+  items: [{ space: { id: "s-aud", code: "AUD", name: "Auditorio", service: "AUDITORIO" }, units: 1 }],
   start_at: toLimaISO(DAY, "10:00"),
   end_at: toLimaISO(DAY, "12:00"),
   check_in_date: null,
@@ -44,6 +45,7 @@ const detail = (over: Partial<RequestDetailOut> = {}): RequestDetailOut => ({
   requester: { type: "INTERNO", name: "Ana Pérez", email: "ana@senasa.gob.pe", phone: null, doc_type: null, doc_number_masked: null },
   guests: [],
   assignments: [],
+  vehicles: [],
   events: [
     { action: "OBSERVED", from_status: "EN_REVISION", to_status: "OBSERVADA", reason: "Falta el aforo", actor_label: "Área de Gestión", created_at: toLimaISO(DAY, "09:30") },
     { action: "CREATED", from_status: null, to_status: "PENDIENTE", reason: null, actor_label: "Solicitante", created_at: toLimaISO(DAY, "08:00") },
@@ -85,7 +87,7 @@ describe("mis solicitudes", () => {
     const first = await screen.findByRole("link", { name: /RES-2027-00001/ })
     expect(first).toHaveAttribute("href", "/app/solicitudes/r1")
     expect(within(first).getByText("Pendiente")).toBeInTheDocument()
-    expect(within(first).getByText(/Responder antes de/)).toBeInTheDocument()
+    expect(within(first).getByText(/Te responderemos a más tardar el/)).toBeInTheDocument()
     await user.click(screen.getByRole("button", { name: "Aprobada" }))
     await waitFor(() => expect(urls(fetchMock).some((u) => u.includes("/requests/mine?status=APROBADA"))).toBe(true))
   })
@@ -105,9 +107,29 @@ describe("detalle interno", () => {
     expect(await screen.findByRole("heading", { name: "RES-2027-00001" })).toBeInTheDocument()
     expect(within(screen.getByRole("alert")).getByText("Falta el aforo")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Corregir solicitud" })).toHaveAttribute("href", "/app/solicitudes/r1/corregir")
-    const items = within(document.querySelector("ol")!).getAllByRole("listitem")
+    const items = within(screen.getByRole("heading", { name: "Historial" }).closest("section")!).getAllByRole("listitem")
     expect(items[0]).toHaveTextContent("Solicitud registrada")
     expect(items[1]).toHaveTextContent("Observada")
+  })
+
+  it("muestra el progreso del estado con el actual resaltado", async () => {
+    mockApi(internal({ "GET /requests/r1": { body: detail({ status: "DERIVADA" }) } }))
+    renderApp("/app/solicitudes/r1")
+    const progress = await screen.findByRole("list", { name: "Progreso de la solicitud" })
+    const items = within(progress).getAllByRole("listitem")
+    expect(items).toHaveLength(3)
+    expect(items[0]).toHaveTextContent("Recibida (completado)")
+    expect(items[1]).toHaveTextContent("Derivada a DELYC (estado actual)")
+    expect(items[1]).toHaveAttribute("aria-current", "step")
+    expect(items[2]).toHaveTextContent("Respuesta")
+    expect(screen.getByText(/Te responderemos a más tardar el/)).toBeInTheDocument()
+  })
+
+  it("un estado final lleva texto además de color", async () => {
+    mockApi(internal({ "GET /requests/r1": { body: detail({ status: "RECHAZADA", can_cancel: false }) } }))
+    renderApp("/app/solicitudes/r1")
+    const progress = await screen.findByRole("list", { name: "Progreso de la solicitud" })
+    expect(within(progress).getAllByRole("listitem")[2]).toHaveTextContent("Rechazada (estado actual)")
   })
 
   it("cancelar una aprobada fuera de plazo muestra el mensaje de CANCEL_TOO_LATE", async () => {
@@ -145,7 +167,8 @@ describe("detalle interno", () => {
     expect(await screen.findByText(/Escribe un motivo de 3 a 500/)).toBeInTheDocument()
     await user.type(screen.getByLabelText("Motivo de la cancelación"), "Cambió el plan")
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancelar solicitud" }))
-    expect(await screen.findByText("Cancelada")).toBeInTheDocument()
+    expect(await screen.findByRole("list", { name: "Progreso de la solicitud" })).toHaveTextContent("Cancelada")
+    expect(screen.getAllByText("Cancelada").length).toBeGreaterThan(0)
     expect(screen.getByText("Cambió el plan")).toBeInTheDocument()
     expect(screen.queryByRole("button", { name: "Cancelar solicitud" })).not.toBeInTheDocument()
   })
@@ -195,7 +218,7 @@ describe("consultar (invitado)", () => {
     renderApp("/consultar")
     expect(await screen.findByRole("heading", { name: "Tus solicitudes" })).toBeInTheDocument()
     expect(await screen.findByRole("link", { name: /RES-2027-00001/ })).toHaveAttribute("href", "/consultar/RES-2027-00001")
-    expect(screen.getByRole("button", { name: "Usar otro correo" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Cambiar correo" })).toBeInTheDocument()
   })
 
   it("sin sesión explica las dos formas de consultar", async () => {
@@ -223,7 +246,8 @@ describe("consultar (invitado)", () => {
     await user.click(screen.getByRole("button", { name: "Cancelar solicitud" }))
     await user.type(screen.getByLabelText("Motivo de la cancelación"), "Ya no hace falta")
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancelar solicitud" }))
-    expect(await screen.findByText("Cancelada")).toBeInTheDocument()
+    expect(await screen.findByRole("list", { name: "Progreso de la solicitud" })).toHaveTextContent("Cancelada")
+    expect(screen.getAllByText("Cancelada").length).toBeGreaterThan(0)
   })
 })
 
@@ -248,7 +272,8 @@ describe("seguimiento por enlace", () => {
     await user.click(screen.getByRole("button", { name: "Cancelar solicitud" }))
     await user.type(screen.getByLabelText("Motivo de la cancelación"), "Ya no hace falta")
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancelar solicitud" }))
-    expect(await screen.findByText("Cancelada")).toBeInTheDocument()
+    expect(await screen.findByRole("list", { name: "Progreso de la solicitud" })).toHaveTextContent("Cancelada")
+    expect(screen.getAllByText("Cancelada").length).toBeGreaterThan(0)
   })
 
   it("con token inválido avisa que el enlace no es válido", async () => {

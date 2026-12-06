@@ -2,17 +2,17 @@ import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router"
 import { useMe } from "@/features/auth/hooks"
 import { useGuestSession } from "@/features/guest/hooks"
-import { useActivityTypes, useSpaces } from "@/features/catalog/hooks"
-import { groupByService, isService } from "@/features/catalog/services"
-import type { RequestDetailOut, Service } from "@/shared/api/types"
+import { useActivityTypes, useParkingCapacity, useSpaces } from "@/features/catalog/hooks"
+import { groupByService, groupsForAudience, isKitchenService, isService, kitchenSpaces } from "@/features/catalog/services"
+import type { RequestDetailOut, Service, SpaceOut } from "@/shared/api/types"
 import { requestErrorMessage, stepForError, type WizardStepId } from "../errors"
 import type { RequestScope } from "../api"
 import { useCreateRequest, useResubmitRequest } from "../hooks"
 import { wizardDataFromRequest } from "../initial"
-import { buildPayload, type WizardData } from "../payload"
-import { reviewRows } from "../summary"
+import { buildPayload, effectiveService, type WizardData } from "../payload"
+import { reviewSections } from "../summary"
 import { emptySchedule } from "../schedule"
-import { emptyActivity, emptyRequester, HOURLY_SERVICES } from "../schemas"
+import { activitySchema, emptyActivity, emptyRequester, WITH_ATTENDEES } from "../schemas"
 import { Confirmation } from "./confirmation"
 import { StepActivity } from "./step-activity"
 import { StepGuestRequester, StepInternalRequester } from "./step-requester"
@@ -31,11 +31,21 @@ const STEPS: { id: WizardStepId; label: string; title: string }[] = [
 
 const initialData = (service: Service | null): WizardData => ({
   service,
-  schedule: { ...emptySchedule },
+  schedule: { ...emptySchedule, kitchen: service === "COMEDOR" ? "COMEDOR" : "COCINA" },
   activity: { ...emptyActivity },
   requester: { ...emptyRequester },
   orgUnitId: "",
 })
+
+/** Espacios que pide la solicitud: los de cocina/comedor según la elección; en otro caso, el del servicio. */
+function selectedSpaces(data: WizardData, catalog: SpaceOut[]): SpaceOut[] {
+  if (isKitchenService(data.service)) return kitchenSpaces(catalog, data.schedule.kitchen)
+  const space = data.service ? catalog.find((s) => s.service === data.service) : undefined
+  return space ? [space] : []
+}
+
+/** Espacio que limita el aforo: el de menor capacidad. */
+const limitingSpace = (selected: SpaceOut[]) => selected.filter((s) => s.capacity).sort((a, b) => (a.capacity ?? 0) - (b.capacity ?? 0))[0]
 
 /** Corrección de una solicitud OBSERVADA: el servicio queda fijo y el invitado no vuelve a dar sus datos de contacto. */
 export type WizardEdit = { request: RequestDetailOut; scope: RequestScope; onDone: (request: RequestDetailOut) => void }
@@ -53,12 +63,17 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
   )
   const [step, setStep] = useState(0)
   const [stepError, setStepError] = useState<{ step: WizardStepId; message: string } | null>(null)
+  // Se pulsó "Editar" en Revisión: al terminar ese paso se vuelve directo a Revisión.
+  const [fromReview, setFromReview] = useState(false)
   const [created, setCreated] = useState<RequestDetailOut | null>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const firstRender = useRef(true)
 
   const spaces = useSpaces(guest ? "external" : undefined)
-  const types = useActivityTypes(data.service ?? undefined)
+  const catalog = useSpaces().data ?? spaces.data ?? []
+  const parkingCapacity = useParkingCapacity()
+  const service = effectiveService(data)
+  const types = useActivityTypes(service ?? undefined)
   const me = useMe()
   const session = useGuestSession()
   const create = useCreateRequest(mode)
@@ -71,8 +86,11 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
     else titleRef.current?.focus()
   }, [step, created])
 
-  const groups = groupByService(spaces.data ?? [])
-  const space = data.service ? spaces.data?.find((s) => s.service === data.service) : undefined
+  // Un invitado solo puede pedir los servicios permitidos, aunque el catálogo traiga más.
+  const groups = groupsForAudience(groupByService(spaces.data ?? []), guest)
+  const selected = selectedSpaces(data, catalog)
+  const space = selected[0]
+  const limiting = limitingSpace(selected)
   const id = steps[step]!.id
   const serverError = stepError?.step === id ? stepError.message : null
 
@@ -84,20 +102,51 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
   const next = () => go(step + 1)
   const back = () => go(step - 1)
 
-  function chooseService(service: Service) {
+  /** ¿La actividad ya capturada sigue siendo válida con el horario/espacios de `candidate`? (aforo, plazas, habitaciones) */
+  function activityStillValid(candidate: WizardData): boolean {
+    const svc = effectiveService(candidate)
+    if (!svc) return false
+    const chosen = selectedSpaces(candidate, catalog)
+    const limit = limitingSpace(chosen)
+    const rooms = svc === "HOSPEDAJE" || svc === "ESTACIONAMIENTO" ? Number(candidate.schedule.units) || 1 : 0
+    const schema = activitySchema(svc, WITH_ATTENDEES.includes(svc) ? (limit?.capacity ?? null) : null, rooms, {
+      parkingCapacity,
+      parkingUnits: rooms,
+      capacityLabel: chosen.length > 1 ? limit?.name : undefined,
+    })
+    return schema.safeParse(candidate.activity).success
+  }
+
+  /** Avanza al paso siguiente; si se venía de Revisión y lo demás sigue válido, regresa directo a ella. */
+  function advance(updated: WizardData) {
+    const review = steps.findIndex((s) => s.id === "review")
+    if (fromReview && activityStillValid(updated)) {
+      setFromReview(false)
+      go(review)
+    } else next()
+  }
+
+  function editStep(target: WizardStepId) {
+    setFromReview(true)
+    go(steps.findIndex((s) => s.id === target))
+  }
+
+  function chooseService(chosen: Service) {
     // Cambiar de servicio invalida horario y actividad, pero conserva los datos del solicitante.
-    if (service !== data.service) patch({ service, schedule: { ...emptySchedule }, activity: { ...emptyActivity } })
+    // Cocina y comedor son una sola tarjeta: pasar de uno a otro no reinicia nada.
+    const sameCard = chosen === data.service || (isKitchenService(chosen) && isKitchenService(data.service))
+    if (!sameCard) patch({ service: chosen, schedule: { ...emptySchedule }, activity: { ...emptyActivity } })
     next()
   }
 
   async function submit() {
     if (!data.service) return
     try {
-      if (edit) edit.onDone(await resubmit.mutateAsync(buildPayload(data, space, mode, true)))
-      else setCreated(await create.mutateAsync(buildPayload(data, space, mode)))
+      if (edit) edit.onDone(await resubmit.mutateAsync(buildPayload(data, selected, mode, true)))
+      else setCreated(await create.mutateAsync(buildPayload(data, selected, mode)))
     } catch (error) {
       const target = stepForError(error)
-      setStepError({ step: target, message: requestErrorMessage(error) })
+      setStepError({ step: target, message: requestErrorMessage(error, catalog) })
       setStep(Math.max(0, steps.findIndex((s) => s.id === target)))
     }
   }
@@ -106,6 +155,7 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
     setData(initialData(null))
     setCreated(null)
     setStepError(null)
+    setFromReview(false)
     create.reset()
     setStep(0)
   }
@@ -144,39 +194,42 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
         <StepSchedule
           service={data.service}
           space={space}
+          kitchen={catalog}
           value={data.schedule}
           serverError={serverError}
           onBack={step > 0 ? back : undefined}
           onNext={(schedule) => {
             patch({ schedule })
-            next()
+            advance({ ...data, schedule })
           }}
         />
       )}
-      {id === "activity" && data.service && (
+      {id === "activity" && service && (
         <StepActivity
-          service={data.service}
-          space={space}
-          rooms={HOURLY_SERVICES.includes(data.service) ? 0 : Number(data.schedule.units) || 1}
+          service={service}
+          capacity={limiting?.capacity ?? null}
+          capacityLabel={selected.length > 1 ? limiting?.name : undefined}
+          parkingCapacity={parkingCapacity}
+          rooms={service === "HOSPEDAJE" || service === "ESTACIONAMIENTO" ? Number(data.schedule.units) || 1 : 0}
           value={data.activity}
           serverError={serverError}
           onBack={back}
+          onUnitsChange={(units) => patch({ schedule: { ...data.schedule, units: String(units) } })}
           onNext={(activity) => {
             patch({ activity })
-            next()
+            advance({ ...data, activity })
           }}
         />
       )}
       {id === "requester" &&
         (guest ? (
           <StepGuestRequester
-            email={session.data?.email ?? ""}
             value={data.requester}
             serverError={serverError}
             onBack={back}
             onNext={(requester) => {
               patch({ requester })
-              next()
+              advance({ ...data, requester })
             }}
           />
         ) : (
@@ -187,13 +240,15 @@ export function RequestWizard({ mode, edit }: { mode: "internal" | "guest"; edit
             onBack={back}
             onNext={(orgUnitId) => {
               patch({ orgUnitId })
-              next()
+              advance({ ...data, orgUnitId })
             }}
           />
         ))}
       {id === "review" && (
         <StepReview
-          rows={reviewRows(data, space, typeLabel, applicant)}
+          sections={reviewSections(data, selected, typeLabel, applicant)}
+          editable={steps.map((s) => s.id).filter((stepId) => stepId !== "service" && stepId !== "review")}
+          onEdit={editStep}
           guest={guest}
           pending={pending}
           resubmit={!!edit}
