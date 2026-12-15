@@ -906,7 +906,7 @@ export interface components {
             /** Token */
             token: string;
             /** Password */
-            password?: string | null;
+            password: string;
         };
         /** ActivityTypeOut */
         ActivityTypeOut: {
@@ -1751,8 +1751,6 @@ export interface components {
             position?: string | null;
             /** Phone */
             phone?: string | null;
-            /** Password */
-            password: string;
         };
         /** RequestDetailOut */
         RequestDetailOut: {
@@ -1829,6 +1827,12 @@ export interface components {
             anonymized: boolean;
             /** Can Cancel */
             can_cancel: boolean;
+            /** Cancel Deadline */
+            cancel_deadline: string | null;
+            /** Cancel Blocked */
+            cancel_blocked: "TOO_LATE" | null;
+            /** Extraordinary Cancel Email */
+            extraordinary_cancel_email: string | null;
             /** Can Resubmit */
             can_resubmit: boolean;
         };
@@ -2207,6 +2211,12 @@ export interface components {
             anonymized: boolean;
             /** Can Cancel */
             can_cancel: boolean;
+            /** Cancel Deadline */
+            cancel_deadline: string | null;
+            /** Cancel Blocked */
+            cancel_blocked: "TOO_LATE" | null;
+            /** Extraordinary Cancel Email */
+            extraordinary_cancel_email: string | null;
             /** Can Resubmit */
             can_resubmit: boolean;
             /** Allowed Actions */
@@ -2543,7 +2553,9 @@ export interface operations {
             query?: never;
             header?: never;
             path?: never;
-            cookie?: never;
+            cookie?: {
+                access_token?: string | null;
+            };
         };
         requestBody?: never;
         responses: {
@@ -2553,6 +2565,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };
@@ -2773,7 +2794,9 @@ export interface operations {
             query?: never;
             header?: never;
             path?: never;
-            cookie?: never;
+            cookie?: {
+                guest_session?: string | null;
+            };
         };
         requestBody?: never;
         responses: {
@@ -2783,6 +2806,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
             };
         };
     };

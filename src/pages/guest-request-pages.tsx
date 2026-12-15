@@ -1,4 +1,5 @@
-import { Link, useParams, useSearchParams } from "react-router"
+import { Link, useParams } from "react-router"
+import { useUrlToken } from "@/shared/hooks/use-url-token"
 import { useGuestSession } from "@/features/guest/hooks"
 import { RequestCorrection } from "@/features/requests/components/request-correction"
 import { RequestDetailLoader } from "@/features/requests/components/request-detail-loader"
@@ -35,8 +36,7 @@ export function GuestCorrectionPage() {
 /** Seguimiento por enlace del correo: solo ver y cancelar con el token. */
 export function TrackingPage() {
   const { code = "" } = useParams()
-  const [params] = useSearchParams()
-  const token = params.get("t") ?? ""
+  const token = useUrlToken("t") ?? ""
   return (
     <RequestDetailLoader
       scope={{ kind: "tracking", code, token }}

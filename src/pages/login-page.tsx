@@ -6,6 +6,7 @@ import { errorMessage } from "@/features/auth/error-messages"
 import { useLogin } from "@/features/auth/hooks"
 import { homeFor, safeNext } from "@/features/auth/redirect"
 import { loginSchema, type LoginForm } from "@/features/auth/schemas"
+import { ExpiredNotice } from "@/features/auth/components/expired-notice"
 import { AuthCard } from "@/features/auth/components/auth-card"
 import { Button } from "@/shared/components/ui/button"
 
@@ -26,6 +27,7 @@ export function LoginPage() {
 
   return (
     <AuthCard title="Ingresar" description="Acceso para personal de SENASA con cuenta institucional.">
+      {params.get("motivo") === "expirada" && <ExpiredNotice message="Tu sesión venció por inactividad. Vuelve a ingresar." />}
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
         <FormAlert message={login.isError ? errorMessage(login.error) : null} />
         <TextField

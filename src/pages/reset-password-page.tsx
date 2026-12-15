@@ -1,16 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { Link, useSearchParams } from "react-router"
+import { Link } from "react-router"
 import { FormAlert, StatusPanel, TextField } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import { useResetPassword } from "@/features/auth/hooks"
 import { newPasswordSchema, PASSWORD_POLICY, type NewPasswordForm } from "@/features/auth/schemas"
 import { AuthCard } from "@/features/auth/components/auth-card"
 import { Button } from "@/shared/components/ui/button"
+import { useUrlToken } from "@/shared/hooks/use-url-token"
 import { ApiError } from "@/shared/api/client"
 
 export function ResetPasswordPage() {
-  const token = useSearchParams()[0].get("token")
+  const token = useUrlToken("token")
   const reset = useResetPassword()
   const {
     register,

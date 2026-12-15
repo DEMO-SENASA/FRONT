@@ -5,7 +5,7 @@ import type { MeOut, SpaceAdminOut, SpaceOut, StaffRequestDetailOut } from "@/sh
 import { scheduleSlots } from "@/features/staff/schedule-slots"
 import { mockApi } from "@/test/mock-api"
 import { renderApp } from "@/test/render-app"
-import { blockSchema, spaceSchema } from "./schemas"
+import { blockSchema, settingSchema, spaceSchema } from "./schemas"
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -71,6 +71,37 @@ describe("navegación de gestión por rol", () => {
 
 const adminSpace = (over: Partial<SpaceAdminOut>): SpaceAdminOut =>
   ({ id: "x", code: "X", name: "X", service: "AUDITORIO", capacity: null, allow_external: true, active: true, open_time: null, close_time: null, ...over }) as SpaceAdminOut
+
+describe("correo de cancelación extraordinaria", () => {
+  const setting = { key: "extraordinary_cancel_email", value: "", description: "", updated_by: null, updated_at: "2027-03-01T00:00:00Z" }
+
+  it("valida el formato y permite dejarlo vacío", async () => {
+    const fetchMock = mockApi({
+      "GET /auth/me": { body: me("ADMIN") },
+      "GET /admin/settings": { body: [setting] },
+      "PUT /admin/settings/extraordinary_cancel_email": (body) => ({ body: { ...setting, value: (body as { value: string }).value } }),
+    })
+    const user = userEvent.setup()
+    renderApp("/gestion/parametros")
+    const field = await screen.findByLabelText("Correo para cancelaciones extraordinarias")
+    expect(screen.getByText("Se muestra al solicitante cuando ya no puede cancelar en el sistema.")).toBeInTheDocument()
+    await user.type(field, "no-es-correo")
+    await user.click(screen.getByRole("button", { name: "Guardar" }))
+    expect(await screen.findByText("Indica un correo válido.")).toBeInTheDocument()
+    expect(bodyOf(fetchMock, "PUT", "/admin/settings/extraordinary_cancel_email")).toBeUndefined()
+    await user.clear(field)
+    await user.type(field, "gestion@senasa.gob.pe")
+    await user.click(screen.getByRole("button", { name: "Guardar" }))
+    await waitFor(() => expect(bodyOf(fetchMock, "PUT", "/admin/settings/extraordinary_cancel_email")).toEqual({ value: "gestion@senasa.gob.pe" }))
+  })
+
+  it("el esquema acepta vacío y rechaza formatos inválidos", () => {
+    const schema = settingSchema("email")
+    expect(schema.safeParse({ value: "" }).success).toBe(true)
+    expect(schema.safeParse({ value: "a@b" }).success).toBe(false)
+    expect(schema.safeParse({ value: "gestion@senasa.gob.pe" }).success).toBe(true)
+  })
+})
 
 describe("espacios", () => {
   const spaces = [

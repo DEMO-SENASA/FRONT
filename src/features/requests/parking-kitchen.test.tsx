@@ -309,6 +309,9 @@ describe("detalle: ítems y vehículos", () => {
     cancel_reason: null,
     anonymized: false,
     can_cancel: false,
+    cancel_deadline: null,
+    cancel_blocked: null,
+    extraordinary_cancel_email: null,
     can_resubmit: false,
     items: [
       { space: { id: "s-aud", code: "AUD", name: "Auditorio", service: "AUDITORIO" }, units: 1 },

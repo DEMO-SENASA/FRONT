@@ -1,6 +1,7 @@
 import { Inbox, Link as LinkIcon, Mail } from "lucide-react"
 import { useState } from "react"
-import { Link } from "react-router"
+import { Link, useSearchParams } from "react-router"
+import { ExpiredNotice } from "@/features/auth/components/expired-notice"
 import { useMe } from "@/features/auth/hooks"
 import { GuestFlow } from "@/features/guest/components/guest-flow"
 import { VerifiedEmail } from "@/features/guest/components/verified-email"
@@ -48,12 +49,16 @@ function GuestRequests({ email }: { email: string }) {
 export function LookupPage() {
   const { data: session } = useGuestSession()
   const { data: me } = useMe()
+  const [params] = useSearchParams()
 
   if (session) return <GuestRequests email={session.email} />
 
   return (
     <>
       <PageHeader title="Consultar solicitud" description="Hay dos formas de ver el estado de tu solicitud." />
+      {params.get("motivo") === "expirada" && (
+        <ExpiredNotice message="Por seguridad, tu sesión venció. Verifica tu correo de nuevo para ver tus solicitudes." />
+      )}
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>

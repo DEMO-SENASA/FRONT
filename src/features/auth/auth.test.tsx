@@ -116,28 +116,28 @@ describe("activar", () => {
     expect(screen.getByText("Enlace no válido")).toBeInTheDocument()
   })
 
-  it("pide contraseña ante PASSWORD_REQUIRED y reintenta con ella", async () => {
+  it("exige contraseña, envía {token, password} y retira el token de la URL", async () => {
     const calls: unknown[] = []
-    mockApi({
-      "POST /auth/activate": (body) => {
-        calls.push(body)
-        return calls.length === 1 ? apiError(422, "PASSWORD_REQUIRED") : { status: 204 }
-      },
-    })
+    mockApi({ "POST /auth/activate": (body) => (calls.push(body), { status: 204 }) })
     const user = userEvent.setup()
-    renderApp("/activar?token=abc")
+    const { router } = renderApp("/activar?token=abc&x=1")
+    await waitFor(() => expect(router.state.location.search).toBe("?x=1"))
     await user.click(screen.getByRole("button", { name: "Activar cuenta" }))
-    await user.type(await screen.findByLabelText("Contraseña"), "Clave12345")
+    expect(await screen.findByText("La contraseña debe tener al menos 10 caracteres.")).toBeInTheDocument()
+    expect(calls).toEqual([])
+    await user.type(screen.getByLabelText("Contraseña"), "Clave12345")
     await user.type(screen.getByLabelText("Confirmar contraseña"), "Clave12345")
     await user.click(screen.getByRole("button", { name: "Activar cuenta" }))
     expect(await screen.findByText("Cuenta activada")).toBeInTheDocument()
-    expect(calls).toEqual([{ token: "abc" }, { token: "abc", password: "Clave12345" }])
+    expect(calls).toEqual([{ token: "abc", password: "Clave12345" }])
   })
 
   it("TOKEN_INVALID ofrece volver a registrarse", async () => {
     mockApi({ "POST /auth/activate": apiError(400, "TOKEN_INVALID") })
     const user = userEvent.setup()
     renderApp("/activar?token=abc")
+    await user.type(screen.getByLabelText("Contraseña"), "Clave12345")
+    await user.type(screen.getByLabelText("Confirmar contraseña"), "Clave12345")
     await user.click(screen.getByRole("button", { name: "Activar cuenta" }))
     expect(await screen.findByRole("link", { name: /Crear cuenta/ })).toHaveAttribute("href", "/registro")
   })
@@ -152,12 +152,19 @@ describe("registro", () => {
     renderApp("/registro")
     await user.type(screen.getByLabelText("Nombre completo"), "Ana Pérez")
     await user.type(screen.getByLabelText("Correo institucional"), "ana@gmail.com")
-    await user.type(screen.getByLabelText("Contraseña"), "Clave12345")
-    await user.type(screen.getByLabelText("Confirmar contraseña"), "Otra123456")
     await user.click(screen.getByRole("button", { name: "Crear cuenta" }))
     expect(await screen.findByText(/Usa tu correo institucional/)).toBeInTheDocument()
-    expect(screen.getByText("Las contraseñas no coinciden.")).toBeInTheDocument()
+    expect(screen.queryByLabelText("Contraseña")).not.toBeInTheDocument()
     expect(screen.getByText("Selecciona tu unidad orgánica.")).toBeInTheDocument()
+  })
+
+  it("rechaza correos con tildes antes de la @", async () => {
+    mockApi({ "GET /org-units": { body: units } })
+    const user = userEvent.setup()
+    renderApp("/registro")
+    await user.type(screen.getByLabelText("Correo institucional"), "añá@senasa.gob.pe")
+    await user.click(screen.getByRole("button", { name: "Crear cuenta" }))
+    expect(await screen.findByText("Usa un correo sin tildes ni caracteres especiales antes de la @.")).toBeInTheDocument()
   })
 
   it("al registrar muestra la pantalla de revisar correo", async () => {
@@ -169,8 +176,6 @@ describe("registro", () => {
     await user.type(screen.getByLabelText("Correo institucional"), "ana@senasa.gob.pe")
     await waitFor(() => expect(screen.getByRole("option", { name: "Oficina de TI" })).toBeInTheDocument())
     await user.selectOptions(screen.getByLabelText("Unidad orgánica"), "u1")
-    await user.type(screen.getByLabelText("Contraseña"), "Clave12345")
-    await user.type(screen.getByLabelText("Confirmar contraseña"), "Clave12345")
     await user.click(screen.getByRole("button", { name: "Crear cuenta" }))
     expect(await screen.findByText("Revisa tu correo institucional")).toBeInTheDocument()
     expect(send).toHaveBeenCalledWith({
@@ -179,7 +184,6 @@ describe("registro", () => {
       org_unit_id: "u1",
       position: null,
       phone: null,
-      password: "Clave12345",
     })
   })
 })

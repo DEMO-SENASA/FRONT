@@ -4,7 +4,7 @@ import { Link } from "react-router"
 import { FormAlert, SelectField, StatusPanel, TextField } from "@/features/auth/components/form-fields"
 import { errorMessage } from "@/features/auth/error-messages"
 import { useOrgUnits, useRegister } from "@/features/auth/hooks"
-import { INSTITUTIONAL_DOMAIN, PASSWORD_POLICY, registerSchema, type RegisterForm } from "@/features/auth/schemas"
+import { INSTITUTIONAL_DOMAIN, registerSchema, type RegisterForm } from "@/features/auth/schemas"
 import { AuthCard } from "@/features/auth/components/auth-card"
 import { Button } from "@/shared/components/ui/button"
 
@@ -25,8 +25,8 @@ export function RegisterPage() {
       <AuthCard title="Crear cuenta" wide>
         <StatusPanel title="Revisa tu correo institucional">
           <p>
-            Si el correo corresponde a una cuenta que se pueda activar, te enviamos un enlace para continuar. El
-            enlace tiene una vigencia limitada.
+            Si el correo corresponde a una cuenta que se pueda activar, te enviamos un enlace para activarla y crear
+            tu contraseña. El enlace tiene una vigencia limitada.
           </p>
           <p>
             <Link to="/ingresar" className="text-primary underline underline-offset-4">Ir a ingresar</Link>
@@ -36,7 +36,7 @@ export function RegisterPage() {
     )
   }
 
-  const onSubmit = ({ confirmPassword: _confirm, position, phone, ...values }: RegisterForm) =>
+  const onSubmit = ({ position, phone, ...values }: RegisterForm) =>
     registerMutation.mutate({ ...values, email: values.email.trim().toLowerCase(), position: position || null, phone: phone || null })
 
   return (
@@ -75,21 +75,9 @@ export function RegisterPage() {
         )}
         <TextField label="Cargo" optional autoComplete="organization-title" error={errors.position?.message} {...register("position")} />
         <TextField label="Teléfono" optional type="tel" autoComplete="tel" error={errors.phone?.message} {...register("phone")} />
-        <TextField
-          label="Contraseña"
-          type="password"
-          autoComplete="new-password"
-          hint={PASSWORD_POLICY}
-          error={errors.password?.message}
-          {...register("password")}
-        />
-        <TextField
-          label="Confirmar contraseña"
-          type="password"
-          autoComplete="new-password"
-          error={errors.confirmPassword?.message}
-          {...register("confirmPassword")}
-        />
+        <p className="text-sm text-muted-foreground">
+          Te enviaremos un enlace a tu correo para activar la cuenta y crear tu contraseña.
+        </p>
         <Button type="submit" disabled={registerMutation.isPending}>
           {registerMutation.isPending ? "Enviando…" : "Crear cuenta"}
         </Button>

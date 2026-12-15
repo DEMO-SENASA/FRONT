@@ -54,6 +54,9 @@ const detail = (over: Partial<RequestDetailOut> = {}): RequestDetailOut => ({
   cancel_reason: null,
   anonymized: false,
   can_cancel: true,
+  cancel_deadline: null,
+  cancel_blocked: null,
+  extraordinary_cancel_email: null,
   can_resubmit: false,
   ...over,
 })
@@ -130,22 +133,6 @@ describe("detalle interno", () => {
     renderApp("/app/solicitudes/r1")
     const progress = await screen.findByRole("list", { name: "Progreso de la solicitud" })
     expect(within(progress).getAllByRole("listitem")[2]).toHaveTextContent("Rechazada (estado actual)")
-  })
-
-  it("cancelar una aprobada fuera de plazo muestra el mensaje de CANCEL_TOO_LATE", async () => {
-    mockApi(
-      internal({
-        "GET /requests/r1": { body: detail({ status: "APROBADA" }) },
-        "POST /requests/r1/cancel": apiError(409, "CANCEL_TOO_LATE", "x", { cancel_min_minutes: 180 }),
-      }),
-    )
-    const user = userEvent.setup()
-    renderApp("/app/solicitudes/r1")
-    await user.click(await screen.findByRole("button", { name: "Cancelar solicitud" }))
-    expect(screen.getByText(/Solo puedes cancelar hasta 3 horas antes del inicio/)).toBeInTheDocument()
-    await user.type(screen.getByLabelText("Motivo de la cancelación"), "Cambió el plan")
-    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancelar solicitud" }))
-    expect(await screen.findByText(/solo se puede cancelar hasta 3 horas antes del inicio/)).toBeInTheDocument()
   })
 
   it("cancelar actualiza el estado", async () => {
@@ -251,6 +238,65 @@ describe("consultar (invitado)", () => {
   })
 })
 
+describe("cancelación extraordinaria", () => {
+  const MAIL = "gestion@senasa.gob.pe"
+  const deadline = toLimaISO(DAY, "07:00")
+
+  it("dentro de plazo muestra el botón y hasta cuándo se puede cancelar", async () => {
+    mockApi(internal({ "GET /requests/r1": { body: detail({ status: "APROBADA", cancel_deadline: deadline }) } }))
+    renderApp("/app/solicitudes/r1")
+    expect(await screen.findByRole("button", { name: "Cancelar solicitud" })).toBeInTheDocument()
+    expect(screen.getByText(/Puedes cancelar hasta el/)).toBeInTheDocument()
+  })
+
+  it("fuera de plazo no hay botón y el enlace mailto lleva asunto y cuerpo codificados", async () => {
+    mockApi(
+      internal({
+        "GET /requests/r1": { body: detail({ status: "APROBADA", can_cancel: false, cancel_blocked: "TOO_LATE", cancel_deadline: deadline, extraordinary_cancel_email: MAIL }) },
+      }),
+    )
+    renderApp("/app/solicitudes/r1")
+    expect(await screen.findByText("El plazo para cancelar ya venció")).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Cancelar solicitud" })).not.toBeInTheDocument()
+    const href = screen.getByRole("link", { name: "Escribir correo" }).getAttribute("href") ?? ""
+    const url = new URL(href)
+    expect(url.protocol).toBe("mailto:")
+    expect(decodeURIComponent(url.pathname)).toBe(MAIL)
+    expect(url.searchParams.get("subject")).toBe("Cancelación extraordinaria – RES-2027-00001")
+    const body = url.searchParams.get("body") ?? ""
+    expect(body).toContain("Código: RES-2027-00001")
+    expect(body).toContain("Espacio(s): Auditorio")
+    expect(body).toContain("Solicitante: Ana Pérez")
+    expect(body).toMatch(/\nMotivo: $/)
+    expect(screen.getByRole("button", { name: "Copiar correo" })).toBeInTheDocument()
+  })
+
+  it("sin correo configurado indica al Área de Gestión y no ofrece mailto", async () => {
+    mockApi(internal({ "GET /requests/r1": { body: detail({ status: "APROBADA", can_cancel: false, cancel_blocked: "TOO_LATE", cancel_deadline: deadline }) } }))
+    renderApp("/app/solicitudes/r1")
+    expect(await screen.findByText(/comunícate con el Área de Gestión de SENASA/)).toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "Escribir correo" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Copiar correo" })).not.toBeInTheDocument()
+  })
+
+  it("un 409 CANCEL_TOO_LATE en vivo cierra el diálogo y muestra el aviso", async () => {
+    mockApi(
+      internal({
+        "GET /requests/r1": { body: detail({ status: "APROBADA" }) },
+        "POST /requests/r1/cancel": apiError(409, "CANCEL_TOO_LATE", "x", { cancel_min_minutes: 180, cancel_deadline: deadline, extraordinary_cancel_email: MAIL }),
+      }),
+    )
+    const user = userEvent.setup()
+    renderApp("/app/solicitudes/r1")
+    await user.click(await screen.findByRole("button", { name: "Cancelar solicitud" }))
+    await user.type(screen.getByLabelText("Motivo de la cancelación"), "Cambió el plan")
+    await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancelar solicitud" }))
+    expect(await screen.findByText("El plazo para cancelar ya venció")).toBeInTheDocument()
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Escribir correo" })).toBeInTheDocument()
+  })
+})
+
 describe("seguimiento por enlace", () => {
   it("muestra el detalle con el token y permite cancelar enviándolo", async () => {
     let cancelled = false
@@ -264,9 +310,10 @@ describe("seguimiento por enlace", () => {
       },
     })
     const user = userEvent.setup()
-    renderApp("/seguimiento/RES-2027-00001?t=tok-1")
+    const { router } = renderApp("/seguimiento/RES-2027-00001?t=tok-1")
     expect(await screen.findByRole("heading", { name: "RES-2027-00001" })).toBeInTheDocument()
     expect(urls(fetchMock)).toContain("GET /api/tracking/RES-2027-00001?t=tok-1")
+    expect(router.state.location.search).toBe("") // el token se retira de la URL
     expect(screen.getByRole("link", { name: "verifica tu correo" })).toHaveAttribute("href", "/consultar")
     expect(screen.queryByRole("link", { name: "Corregir solicitud" })).not.toBeInTheDocument()
     await user.click(screen.getByRole("button", { name: "Cancelar solicitud" }))

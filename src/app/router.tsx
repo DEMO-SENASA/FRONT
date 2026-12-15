@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from "react-router"
+import { SessionRoot } from "@/app/session-root"
 import { PublicLayout } from "@/app/layouts/public-layout"
 import { AppLayout } from "@/app/layouts/app-layout"
 import { AdminLayout } from "@/app/layouts/admin-layout"
@@ -23,65 +24,70 @@ import { NotFoundPage } from "@/pages/not-found-page"
 
 export const routes: RouteObject[] = [
   {
-    element: <PublicLayout />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: "solicitar", element: <RequestPage /> },
-      { path: "consultar", element: <LookupPage /> },
-      { path: "consultar/:code", element: <GuestRequestPage /> },
-      { path: "consultar/:code/corregir", element: <GuestCorrectionPage /> },
-      { path: "seguimiento/:code", element: <TrackingPage /> },
-      { path: "ingresar", element: <LoginPage /> },
-      { path: "registro", element: <RegisterPage /> },
-      { path: "activar", element: <ActivatePage /> },
-      { path: "recuperar", element: <ForgotPasswordPage /> },
-      { path: "restablecer", element: <ResetPasswordPage /> },
-    ],
-  },
-  {
-    element: <RequireAuth />,
+    element: <SessionRoot />,
     children: [
       {
-        path: "app",
-        element: <AppLayout />,
+        element: <PublicLayout />,
         children: [
-          { index: true, element: <MyRequestsPage /> },
-          { path: "nueva", element: <NewRequestPage /> },
-          { path: "solicitudes/:id", element: <InternalRequestPage /> },
-          { path: "solicitudes/:id/corregir", element: <InternalCorrectionPage /> },
+          { index: true, element: <HomePage /> },
+          { path: "solicitar", element: <RequestPage /> },
+          { path: "consultar", element: <LookupPage /> },
+          { path: "consultar/:code", element: <GuestRequestPage /> },
+          { path: "consultar/:code/corregir", element: <GuestCorrectionPage /> },
+          { path: "seguimiento/:code", element: <TrackingPage /> },
+          { path: "ingresar", element: <LoginPage /> },
+          { path: "registro", element: <RegisterPage /> },
+          { path: "activar", element: <ActivatePage /> },
+          { path: "recuperar", element: <ForgotPasswordPage /> },
+          { path: "restablecer", element: <ResetPasswordPage /> },
         ],
       },
       {
-        element: <RequireRoles roles={["REVISOR", "APROBADOR", "ADMIN"]} />,
+        element: <RequireAuth />,
         children: [
           {
-            path: "gestion",
-            element: <AdminLayout />,
+            path: "app",
+            element: <AppLayout />,
             children: [
-              { index: true, element: <StaffInboxPage /> },
-              { path: "solicitudes/:id", element: <StaffRequestPage /> },
-              { path: "calendario", element: <CalendarPage /> },
+              { index: true, element: <MyRequestsPage /> },
+              { path: "nueva", element: <NewRequestPage /> },
+              { path: "solicitudes/:id", element: <InternalRequestPage /> },
+              { path: "solicitudes/:id/corregir", element: <InternalCorrectionPage /> },
+            ],
+          },
+          {
+            element: <RequireRoles roles={["REVISOR", "APROBADOR", "ADMIN"]} />,
+            children: [
               {
-                element: <RequireRoles roles={["REVISOR", "ADMIN"]} />,
-                children: [{ path: "bloqueos", element: <BlocksPage /> }],
-              },
-              {
-                element: <RequireRoles roles={["ADMIN"]} />,
+                path: "gestion",
+                element: <AdminLayout />,
                 children: [
-                  { path: "espacios", element: <SpacesPage /> },
-                  { path: "usuarios", element: <UsersPage /> },
-                  { path: "unidades", element: <OrgUnitsPage /> },
-                  { path: "parametros", element: <SettingsPage /> },
-                  { path: "auditoria", element: <AuditPage /> },
+                  { index: true, element: <StaffInboxPage /> },
+                  { path: "solicitudes/:id", element: <StaffRequestPage /> },
+                  { path: "calendario", element: <CalendarPage /> },
+                  {
+                    element: <RequireRoles roles={["REVISOR", "ADMIN"]} />,
+                    children: [{ path: "bloqueos", element: <BlocksPage /> }],
+                  },
+                  {
+                    element: <RequireRoles roles={["ADMIN"]} />,
+                    children: [
+                      { path: "espacios", element: <SpacesPage /> },
+                      { path: "usuarios", element: <UsersPage /> },
+                      { path: "unidades", element: <OrgUnitsPage /> },
+                      { path: "parametros", element: <SettingsPage /> },
+                      { path: "auditoria", element: <AuditPage /> },
+                    ],
+                  },
                 ],
               },
             ],
           },
         ],
       },
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
-  { path: "*", element: <NotFoundPage /> },
 ]
 
 export const createAppRouter = () => createBrowserRouter(routes)

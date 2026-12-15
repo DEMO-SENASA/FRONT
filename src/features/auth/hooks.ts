@@ -1,10 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useNavigate } from "react-router"
 import { ApiError } from "@/shared/api/client"
+import { resetSessionCache } from "@/shared/api/reset-session-cache"
+import { clearExpired, clearSession } from "@/shared/api/session"
+import { ME_KEY } from "@/shared/api/session-keys"
 import type { MeOut, Role } from "@/shared/api/types"
 import * as api from "./api"
 
-export const ME_KEY = ["auth", "me"] as const
+export { ME_KEY }
 
 /** Usuario en sesión: `null` si no hay sesión (401), `undefined` mientras carga. */
 export function useMe() {
@@ -31,7 +34,10 @@ export function useLogin() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: api.login,
-    onSuccess: (me) => queryClient.setQueryData(ME_KEY, me),
+    onSuccess: (me) => {
+      clearExpired()
+      queryClient.setQueryData(ME_KEY, me)
+    },
   })
 }
 
@@ -41,8 +47,8 @@ export function useLogout() {
   return useMutation({
     mutationFn: api.logout,
     onSettled: () => {
-      queryClient.clear()
-      queryClient.setQueryData(ME_KEY, null)
+      clearSession()
+      resetSessionCache(queryClient)
       void navigate("/")
     },
   })

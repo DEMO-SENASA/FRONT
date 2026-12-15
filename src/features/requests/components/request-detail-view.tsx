@@ -1,5 +1,4 @@
 import { AlertTriangle, Info } from "lucide-react"
-import { useState } from "react"
 import { Link } from "react-router"
 import { SERVICE_INFO, serviceLabel, unitsText } from "@/features/catalog/services"
 import type { RequestDetailOut } from "@/shared/api/types"
@@ -8,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui
 import { formatLimaDateTime, formatLimaRange } from "@/shared/lib/lima-time"
 import type { RequestScope } from "../api"
 import { IN_PROGRESS, STATUS_INFO } from "../status"
-import { CancelRequestDialog } from "./cancel-request-dialog"
+import { CancellationSection } from "./cancellation-section"
 import { isParking, requestRows } from "./request-rows"
 import { RequestStatusBadge } from "./request-status-badge"
 import { StatusProgress } from "./status-progress"
@@ -43,9 +42,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 /** Detalle de una solicitud para quien la hizo: estado, qué sigue, datos, asignación e historial. */
 export function RequestDetailView({ request: r, scope, correctPath }: Props) {
-  const [cancelOpen, setCancelOpen] = useState(false)
   const info = STATUS_INFO[r.status]
-  const canCancel = r.can_cancel && !r.anonymized
   const canCorrect = r.can_resubmit && !r.anonymized
   const reason = r.status === "OBSERVADA" ? r.decision_reason : r.status === "CANCELADA" ? r.cancel_reason : r.decision_reason
   const showDue = IN_PROGRESS.includes(r.status) && r.response_due_at
@@ -168,16 +165,7 @@ export function RequestDetailView({ request: r, scope, correctPath }: Props) {
         <RequestTimeline events={r.events} />
       </Section>
 
-      {canCancel && (
-        <>
-          <div className="border-t pt-4">
-            <Button type="button" variant="outline" onClick={() => setCancelOpen(true)}>
-              Cancelar solicitud
-            </Button>
-          </div>
-          <CancelRequestDialog scope={scope} code={r.code} status={r.status} open={cancelOpen} onOpenChange={setCancelOpen} />
-        </>
-      )}
+      <CancellationSection request={r} scope={scope} />
     </article>
   )
 }

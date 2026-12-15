@@ -56,7 +56,7 @@ function SettingRow({ setting, meta }: { setting: SettingOut; meta: SettingMeta 
             label={meta.label}
             hint={hint}
             error={error}
-            type={meta.kind === "time" ? "time" : meta.kind === "domain" ? "text" : "number"}
+            type={meta.kind === "time" ? "time" : meta.kind === "email" ? "email" : meta.kind === "domain" ? "text" : "number"}
             inputMode={meta.kind === "minutes" || meta.kind === "hours" ? "numeric" : undefined}
             min={meta.kind === "minutes" || meta.kind === "hours" ? 0 : undefined}
             {...form.register("value")}

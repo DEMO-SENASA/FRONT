@@ -7,7 +7,10 @@ import { renderApp } from "@/test/render-app"
 import { dueInfo } from "./due"
 import { filtersFromParams, filtersToParams, mineStatuses } from "./filters"
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
 
 const me = { id: "9", email: "rev@senasa.gob.pe", full_name: "Rita Revisora", org_unit: null, position: null, phone: null, roles: ["SOLICITANTE", "REVISOR"] }
 const room = (n: number) => ({ id: `room-${n}`, code: `H20${n}`, name: `Habitación 20${n}`, service: "HOSPEDAJE" }) as SpaceOut
@@ -296,6 +299,9 @@ describe("tabla de la bandeja", () => {
   })
 
   it("chip Externo sin repetir, servicio sin línea repetida y columna Recibida", async () => {
+    // Hora fija (mediodía en Lima) para que "hace 12 min" no cruce la medianoche; solo se falsea Date.
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2026-12-15T17:00:00Z"))
     const created = new Date(Date.now() - 12 * 60000).toISOString()
     const list = [
       item({ requester_type: "EXTERNO", organization: "Externo", space: { id: "s2", code: "COC", name: "Cocina" } as never, service: "COCINA", created_at: created }),

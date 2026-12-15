@@ -36,6 +36,8 @@ export function errorMessage(error: unknown): string {
       return "Los correos @senasa.gob.pe deben ingresar con su cuenta institucional."
     case "CODE_INVALID":
       return "El código es incorrecto o ya venció. Revisa tu correo o solicita uno nuevo."
+    case "SESSION_EXPIRED":
+      return "Tu sesión venció por inactividad. Vuelve a ingresar."
     case "GUEST_UNAUTHENTICATED":
       return "Tu verificación de correo venció. Verifica tu correo nuevamente."
     case "USER_NOT_FOUND":

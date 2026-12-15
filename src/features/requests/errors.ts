@@ -52,6 +52,8 @@ export function requestErrorMessage(error: unknown, spaces: SpaceOut[] = []): st
       return "Completa tus datos de contacto para continuar."
     case "EXTERNAL_NOT_ALLOWED":
       return "Este espacio no está disponible para solicitantes externos."
+    case "SESSION_EXPIRED":
+      return "Tu sesión venció por inactividad. Vuelve a ingresar."
     case "GUEST_UNAUTHENTICATED":
       return "Tu verificación de correo venció. Verifica tu correo nuevamente."
     case "FORBIDDEN":

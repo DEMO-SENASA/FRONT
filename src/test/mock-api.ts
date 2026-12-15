@@ -1,6 +1,6 @@
 import { vi } from "vitest"
 
-type Reply = { status?: number; body?: unknown }
+type Reply = { status?: number; body?: unknown; headers?: Record<string, string> }
 export type ApiMocks = Record<string, Reply | ((body: unknown) => Reply)>
 
 export const apiError = (status: number, code: string, message = "Error", details: unknown = null): Reply => ({
@@ -20,7 +20,7 @@ export function mockApi(mocks: ApiMocks) {
     else if (key === "GET /auth/me") reply = apiError(401, "UNAUTHENTICATED")
     else reply = apiError(404, "NOT_FOUND")
     const status = reply.status ?? 200
-    return new Response(reply.body === undefined || status === 204 ? null : JSON.stringify(reply.body), { status })
+    return new Response(reply.body === undefined || status === 204 ? null : JSON.stringify(reply.body), { status, headers: reply.headers })
   })
   vi.stubGlobal("fetch", fn)
   return fn

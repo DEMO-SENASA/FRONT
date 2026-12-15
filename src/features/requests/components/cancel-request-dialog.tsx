@@ -26,9 +26,19 @@ function cancelErrorMessage(error: unknown): string {
   return errorMessage(error)
 }
 
-type Props = { scope: RequestScope; code: string; status: RequestStatus; open: boolean; onOpenChange: (open: boolean) => void }
+export type TooLateDetails = { cancel_min_minutes?: number; cancel_deadline?: string | null; extraordinary_cancel_email?: string | null }
 
-export function CancelRequestDialog({ scope, code, status, open, onOpenChange }: Props) {
+type Props = {
+  scope: RequestScope
+  code: string
+  status: RequestStatus
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** Se llama si el servidor responde que el plazo venció con la página abierta. */
+  onTooLate?: (details: TooLateDetails) => void
+}
+
+export function CancelRequestDialog({ scope, code, status, open, onOpenChange, onTooLate }: Props) {
   const cancel = useCancelRequest(scope)
   const [reason, setReason] = useState("")
   const [invalid, setInvalid] = useState(false)
@@ -46,7 +56,15 @@ export function CancelRequestDialog({ scope, code, status, open, onOpenChange }:
   function submit(event: React.FormEvent) {
     event.preventDefault()
     if (trimmed.length < MIN || trimmed.length > MAX) return setInvalid(true)
-    cancel.mutate(trimmed, { onSuccess: () => change(false) })
+    cancel.mutate(trimmed, {
+      onSuccess: () => change(false),
+      onError: (error) => {
+        if (onTooLate && error instanceof ApiError && error.code === "CANCEL_TOO_LATE") {
+          onTooLate((error.details as TooLateDetails | null) ?? {})
+          change(false)
+        }
+      },
+    })
   }
 
   return (

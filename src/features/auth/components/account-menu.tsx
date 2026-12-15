@@ -1,5 +1,5 @@
-import { ChevronDownIcon, UserIcon } from "lucide-react"
-import { Link, useNavigate } from "react-router"
+import { ChevronDownIcon, LogOutIcon, UserIcon } from "lucide-react"
+import { Link } from "react-router"
 import { navLinkClass } from "@/app/layouts/nav-classes"
 import { useGuestLogout, useGuestSession } from "@/features/guest/hooks"
 import type { Role } from "@/shared/api/types"
@@ -64,6 +64,7 @@ function UserMenu() {
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={logout.isPending} onSelect={() => logout.mutate()}>
+          <LogOutIcon aria-hidden="true" />
           Cerrar sesión
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -73,7 +74,6 @@ function UserMenu() {
 
 function GuestMenu({ email }: { email: string }) {
   const logout = useGuestLogout()
-  const navigate = useNavigate()
   return (
     <DropdownMenu>
       <MenuTrigger label={email} />
@@ -86,11 +86,10 @@ function GuestMenu({ email }: { email: string }) {
         <DropdownMenuItem asChild>
           <Link to="/consultar">Mis solicitudes</Link>
         </DropdownMenuItem>
-        <DropdownMenuItem
-          disabled={logout.isPending}
-          onSelect={() => logout.mutate(undefined, { onSettled: () => void navigate("/consultar") })}
-        >
-          Usar otro correo
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={logout.isPending} onSelect={() => logout.mutate()}>
+          <LogOutIcon aria-hidden="true" />
+          Cerrar sesión
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
