@@ -47,7 +47,7 @@ export const emptyVehicle: VehicleValues = { plate: "", description: "" }
 /** Estacionamiento: como adicional del auditorio (`enabled`, `count`) o solo (las plazas vienen del horario). */
 export type ParkingValues = { enabled: boolean; count: string; vehicles: VehicleValues[] }
 export const parkingNotice = (capacity: number) =>
-  `El estacionamiento tiene capacidad para ${capacity} vehículos en total y se comparte con otras actividades. La disponibilidad se confirma al aprobar.`
+  `Capacidad compartida: ${capacity} plazas en total para todas las actividades. La disponibilidad se confirma al aprobar.`
 
 export const emptyParking: ParkingValues = { enabled: false, count: "1", vehicles: [] }
 

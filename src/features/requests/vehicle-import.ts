@@ -3,6 +3,7 @@ import { apiFetch } from "@/shared/api/client"
 import type { VehicleImportOut } from "@/shared/api/types"
 
 export const MAX_IMPORT_BYTES = 256 * 1024
+export const MAX_IMPORT_ROWS = 20
 export const TEMPLATE_URL = "/api/vehicles/template"
 
 /** Validación previa en el navegador (sin leer el archivo): extensión y tamaño. */
