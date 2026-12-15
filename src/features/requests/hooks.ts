@@ -37,7 +37,13 @@ function useAfterChange(scope: api.RequestScope) {
 
 export function useCancelRequest(scope: api.RequestScope) {
   const done = useAfterChange(scope)
-  return useMutation({ mutationFn: (reason: string) => api.cancelRequest(scope, reason), onSuccess: done })
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (reason: string) => api.cancelRequest(scope, reason),
+    onSuccess: done,
+    // Si venció el plazo, se recarga el detalle para traer el estado actual.
+    onError: () => void queryClient.invalidateQueries({ queryKey: detailKey(scope) }),
+  })
 }
 
 export function useResubmitRequest(scope: api.RequestScope) {

@@ -18,7 +18,7 @@ export const blockSchema = z
 export type BlockForm = z.infer<typeof blockSchema>
 
 // ---- Parámetros ----
-export type SettingKind = "minutes" | "hours" | "time" | "bool" | "domain"
+export type SettingKind = "minutes" | "hours" | "time" | "bool" | "domain" | "email"
 
 const INTEGER = /^\d+$/
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -37,6 +37,10 @@ export const settingSchema = (kind: SettingKind) => {
       break
     case "domain":
       value = z.string().trim().toLowerCase().regex(DOMAIN, "Indica un dominio válido (por ejemplo senasa.gob.pe).")
+      break
+    case "email":
+      // Vacío permitido: sin correo, se indica al solicitante que escriba al Área de Gestión.
+      value = z.string().trim().refine((v) => v === "" || z.email().safeParse(v).success, "Indica un correo válido.")
       break
     default:
       value = z.string()

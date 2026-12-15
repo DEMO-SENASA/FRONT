@@ -1829,6 +1829,12 @@ export interface components {
             anonymized: boolean;
             /** Can Cancel */
             can_cancel: boolean;
+            /** Cancel Deadline */
+            cancel_deadline: string | null;
+            /** Cancel Blocked */
+            cancel_blocked: "TOO_LATE" | null;
+            /** Extraordinary Cancel Email */
+            extraordinary_cancel_email: string | null;
             /** Can Resubmit */
             can_resubmit: boolean;
         };
@@ -2207,6 +2213,12 @@ export interface components {
             anonymized: boolean;
             /** Can Cancel */
             can_cancel: boolean;
+            /** Cancel Deadline */
+            cancel_deadline: string | null;
+            /** Cancel Blocked */
+            cancel_blocked: "TOO_LATE" | null;
+            /** Extraordinary Cancel Email */
+            extraordinary_cancel_email: string | null;
             /** Can Resubmit */
             can_resubmit: boolean;
             /** Allowed Actions */
